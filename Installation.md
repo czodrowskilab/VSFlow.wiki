@@ -24,4 +24,3 @@ The Python dependencies are:
 * Xlrd >= 1.2.0
 * PyMOL >= 2.3.4
 * Molvs >= 0.1.1
-
