@@ -27,4 +27,4 @@ The Python dependencies are:
 
 ### General Usage
 
-To use VSFlow as described on the following pages, you either have to be within the repository folder or the repository path has to be added to your PATH variable.
+To use VSFlow as described in this wiki, you either have to be within the repository folder or the repository path has to be added to your PATH variable.
