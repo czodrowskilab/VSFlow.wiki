@@ -24,3 +24,7 @@ The Python dependencies are:
 * Xlrd >= 1.2.0
 * PyMOL >= 2.3.4
 * Molvs >= 0.1.1
+
+### General Usage
+
+To use VSFlow as described on the following pages, you either have to be within the repository folder or the repository path has to be added to your PATH variable.
