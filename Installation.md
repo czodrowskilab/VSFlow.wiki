@@ -13,7 +13,7 @@ Alternatively, you can also create a new environment and install the dependencie
 ```bash
 conda create -n vsflow python=3.7
 conda activate vsflow
-conda install -c rdkit -c conda-forge -c viascience -c schrodinger rdkit xlrd xlsxwriter pdfrw fpdf pymol molvs
+conda install -c rdkit -c conda-forge -c viascience -c schrodinger rdkit xlrd xlsxwriter pdfrw fpdf pymol molvs matplotlib
 ```
 The Python dependencies are:  
 * Python >= 3.7
