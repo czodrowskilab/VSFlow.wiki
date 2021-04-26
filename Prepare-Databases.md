@@ -23,7 +23,7 @@ With the following command, the input file is simply converted to a vsdb file, w
 ```bash
 python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs.vsdb 
 ```
-It is generally recommended to convert frequently used compound libraries to vsdb files because loading speed is typically much faster compared to SD files. If you do not provide an output file name, the output is written to prep_database.vsdb by default. It is not necessary to provide the file extension for the output file.  
+It is generally recommended to convert frequently used compound libraries to vsdb files because loading speed is typically much faster compared to SD files. If you do not provide an output file name, the output is written to prep_database.vsdb by default. It is not necessary to provide the file extension for the output file. However, it is essential to provide the file extension for the input file since VSFlow recognizes the file format from its file extension.  
 
 By specifying the -s/--standardize flag, all compounds in the database are additionally standardized:
 ```bash
