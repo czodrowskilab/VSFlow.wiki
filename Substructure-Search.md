@@ -4,3 +4,15 @@ VSFlow can perform a substructure search in compound libraries (databases). The 
 
 ### General Usage
 
+```bash
+python vsflow.py substructure {arguments}
+```
+To display the help with all available arguments:
+```bash
+python vsflow.py substructure -h
+```
+To perform a basic substructure search:
+```bash
+python vsflow.py substructure -i query.sdf -d  
+```
+
