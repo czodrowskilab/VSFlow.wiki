@@ -23,7 +23,7 @@ With the following command, the input file is simply converted to a vsdb file, w
 ```bash
 python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs.vsdb 
 ```
-It is generally recommended to convert frequently used compound libraries to vsdb files because loading speed is typically much faster compared to SD files.  
+It is generally recommended to convert frequently used compound libraries to vsdb files because loading speed is typically much faster compared to SD files. If you do not provide an output file name, the output is written to prep_database.vsdb by default. It is not necessary to provide the file extension for the output file.  
 
 By specifying the -s/--standardize flag, all compounds in the database are additionally standardized:
 ```bash
@@ -34,6 +34,10 @@ Standardization includes: standardization according to molvs rules, disconnectin
 By specifying the -c/--conformers flag, 3D conformers for all database compounds are additionally generated:
 ```bash
 python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs_std_confs.vsdb -s -c
+```
+You can optionally use the --seed argument to specify a seed for the random number generator for reproducibility purposes:
+```bash
+python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs_std_confs.vsdb -s -c --seed 42
 ```
 **Caveat: 3D information of molecules read from an input SD file are overwritten when generating conformers!**  
 By default, 20 conformers per molecule are generated. This may be changed using the --nconfs argument. By specifying the --rms_thresh argument, only those conformers out of --nconfs which have an RMSD deviation (calculated on heavy atoms) greater than the specified value are retained, e.g.:
@@ -53,3 +57,17 @@ python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs_std_confs.vsdb -
 This will distribute the calculations to 24 threads but will additionally use all other available threads to generate the conformers.  
 **Caveat: Make sure you do not run other important stuff when parallelizing to all available threads since this may slow down your machine!**  
 
+Instead of specifying the -o/--output argument, it is also possible to "integrate" the database into VSFlow using the -int/--integrate and -intg/--int_global arguments. Do not provide a file extension in this case, just use a shortcut instead:
+```bash
+python vsflow.py preparedb -i Components-pub.sdf.gz -int pdb -s -c
+```
+With the above command, the prepared database is saved as file pdb.vsdb to the folder "VSFlow_Databases" in the user's HOME directory. VSFlow  can now access the database from throughout the system, the user only needs to pass the shortcut name to the -d/--database argument, e.g. for a substructure search (see page Substructure Search for more information):
+```bash
+python vsflow.py substructure -smi C1=CN=CC=C1 -d pdb -o pyr_sub.sdf
+```
+When the -intg/--int_globally argument is specified together with the -int/--integrate argument, the prepared database is saved to the folder "Databases" in the VSFlow repository folder instead of being saved in the user's HOME directory:
+
+```bash
+python vsflow.py preparedb -i Components-pub.sdf.gz -int pdb -intg -s -c
+```
+This may be useful if VSFlow is run on a server with multiple users and some databases should be accessible for all users. In this case, it is reasonable to save the database to the repository folder.
