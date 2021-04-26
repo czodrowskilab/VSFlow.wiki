@@ -24,6 +24,12 @@ python vsflow.py preparedb -h
   --seed  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;              specify seed for random number generator, for reproducibility  
   --boost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;              distributes conformer generation on all available threads of your cpu  
 
+|      |    | 
+| ------------- |-------------|
+ |-h, --help | show this help message and exit | 
+ | -i, --input| specify path of input file [sdf, csv, xlsx] (required)|
+ | -o , --output| specify name of output file [default: prep_database.vsdb]|
+
 ### Detailed Usage
 
 In the following examples, all ligands found in the PDB database (with ideal geometries) were used as input file. You can download the original file here: http://ligand-expo.rcsb.org/dictionaries/Components-pub.sdf.gz.  
