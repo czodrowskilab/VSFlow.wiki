@@ -54,3 +54,4 @@ When providing multiple query molecules at the same time, it may be useful to ge
 ```bash
 python vsflow.py substructure -i examples/fragments.sdf -d Databases/pdb_ligs_std.vsdb -o fragment_subs_pdb.xlsx -mf
 ```
+In the above case, three excel files (1-3) containing the results for the respective query are generated.
