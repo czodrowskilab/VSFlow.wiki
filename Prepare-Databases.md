@@ -25,23 +25,6 @@ python vsflow.py preparedb -h
 * --seed  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;              specify seed for random number generator, for reproducibility  
 * --boost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;              distributes conformer generation on all available threads of your cpu  
 
-|                     |             | 
-|---------------------|-------------|
-|-h, --help           | show this help message and exit | 
-| -i, --input         | specify path of input file [sdf, csv, xlsx] (required)|
-| -o , --output       | specify name of output file [default: prep_database.vsdb]|
-| -int , --integrate  |specify shortcut for database; saves database to $HOME/VSFlow_Databases|  
-| -intg, --int_global |stores database in {path_to_script}/Databases instead of $HOME/VSFlow_Databases, can only be specified together with --integrate flag |
-| -s, --standardize   |    standardizes molecules, removes salts and associated charges  |
-| -c, --conformers    |generates multiple 3D conformers, required for mode shape |
-| -np , --nproc       | specify number of processors to run application in multiprocessing mode | 
-|--max_tauts          |      maximum number of tautomers to be enumerated during standardization process  |
-| --nconfs            |        maximal number of conformers generated  |
-| --rms_thresh        | if specified, only those conformations out of nconfs that are at least this different are retained (RMSD calculated on heavy atoms)  |
-|--seed               |            specify seed for random number generator, for reproducibility  |
-| --boost             |            distributes conformer generation on all available threads of your cpu |
-
-
 ### Detailed Usage
 
 In the following examples, all ligands found in the PDB database (with ideal geometries) were used as input file. You can download the original file here: http://ligand-expo.rcsb.org/dictionaries/Components-pub.sdf.gz.  
