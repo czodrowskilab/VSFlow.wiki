@@ -42,3 +42,7 @@ It is also possible to specify multiple SMILES or SMARTS at the same time, e.g.:
 ```bash
 python vsflow.py substructure -smi "FC1=CC=CC=C1" -smi "C1=CN=CC=C1" -d Databases/pdb_ligs_std.vsdb -o fragment_subs_pdb.csv
 ```
+With the above command, the two smiles are treated as separate queries. By specifying the --combine flag, the specified smiles are treated as one query. Only molecules in the database containing both patterns are written to the output file:
+```bash
+python vsflow.py substructure -smi "FC1=CC=CC=C1" -smi "C1=CN=CC=C1" -d Databases/pdb_ligs_std.vsdb -o fragment_subs_pdb.csv --combine
+```
