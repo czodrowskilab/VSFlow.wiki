@@ -14,6 +14,8 @@ python vsflow.py substructure -h
 
 ### Detailed Usage
 
+In the following examples, all ligands found in the PDB database (with ideal geometries) were used as input file. You can download the original file here: http://ligand-expo.rcsb.org/dictionaries/Components-pub.sdf.gz. 
+
 To perform a basic substructure search:
 ```bash
 python vsflow.py substructure -i query.sdf -d  
