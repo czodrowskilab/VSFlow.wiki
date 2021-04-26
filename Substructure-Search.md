@@ -11,6 +11,9 @@ To display the help with all available arguments:
 ```bash
 python vsflow.py substructure -h
 ```
+
+### Detailed Usage
+
 To perform a basic substructure search:
 ```bash
 python vsflow.py substructure -i query.sdf -d  
