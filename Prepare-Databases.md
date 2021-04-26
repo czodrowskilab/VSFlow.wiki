@@ -10,8 +10,9 @@ The following command will display the help with all available arguments:
 ```bash
 python vsflow.py preparedb -h
 ```
+#### Arguments:
 * -h, --help  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;          show this help message and exit  
-* -i, --input &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify path of input file [sdf, csv, xlsx] (required)  
+* -i, --input &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify path of input file [sdf, csv, xlsx] **(required)**  
 * -o , --output &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        specify name of output file [default: prep_database.vsdb]  
 * -int , --integrate &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   specify shortcut for database; saves database to $HOME/VSFlow_Databases  
 * -intg, --int_global &nbsp;&nbsp;&nbsp;  stores database in {path_to_script}/Databases instead of $HOME/VSFlow_Databases, can only be specified together with --integrate flag  
