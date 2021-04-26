@@ -57,6 +57,8 @@ python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs_std_confs.vsdb -
 This will distribute the calculations to 24 threads but will additionally use all other available threads to generate the conformers.  
 **Caveat: Make sure you do not run other important stuff when parallelizing to all available threads since this may slow down your machine!**  
 
+### Integration of Databases
+
 Instead of specifying the -o/--output argument, it is also possible to "integrate" the database into VSFlow using the -int/--integrate and -intg/--int_global arguments. Do not provide a file extension in this case, just use a shortcut instead:
 ```bash
 python vsflow.py preparedb -i Components-pub.sdf.gz -int pdb -s -c
