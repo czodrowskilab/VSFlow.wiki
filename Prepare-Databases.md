@@ -11,9 +11,30 @@ The following command will display the help with all available arguments:
 python vsflow.py preparedb -h
 ```
 |        |         |  |
-| ------------- |:-------------:| -----:|
+| ------------- |-------------| -----|
  | -h| --help   |               show this help message and exit  |
-  |-i  |--input  | specify path of input file [sdf, sdf.gz, csv, xlsx] (required) |  
+ |-i  |--input  | specify path of input file [sdf, sdf.gz, csv, xlsx] (required) |  
+ | -o | --output|         specify name of output file [default: prep_database.vsdb]|
+ | -int | --integrate |    specify shortcut for database; saves database to $HOME/VSFlow_Databases|
+ | -intg|--int_global |  stores database in {path_to_script}/Databases instead of $HOME/VSFlow_Databases, can only be specified together with --integrate flag|
+
+
+  -s, --standardize     standardizes molecules, removes salts and associated
+                        charges
+  -c, --conformers      generates multiple 3D conformers, required for mode
+                        shape
+  -np , --nproc         specify number of processors to run application in
+                        multiprocessing mode
+  --max_tauts           maximum number of tautomers to be enumerated during
+                        standardization process
+  --nconfs              maximal number of conformers generated
+  --rms_thresh          if specified, only those conformations out of nconfs
+                        that are at least this different are retained (RMSD
+                        calculated on heavy atoms)
+  --seed                specify seed for random number generator, for
+                        reproducibility
+  --boost               distributes conformer generation on all available
+                        threads of your cpu
 
 ### Detailed Usage
 
