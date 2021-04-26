@@ -25,12 +25,20 @@ You can try it with sample files provided in the repository folder:
 ```bash
 python vsflow.py substructure -i examples/fragments.sdf -d Databases/pdb_ligs_std.vsdb
 ```
-It is also possible to specify the query directly as SMILES or SMARTS on the command-line:
+In addition to an SD file, the substructure results can also be written to a csv or xlsx file. Just specify the respective file extension, e.g.:
 ```bash
-python vsflow.py substructure -smi "FC1=CC=CC=C1" -d Databases/pdb_ligs_std.vsdb
+python vsflow.py substructure -i examples/fragments.sdf -d Databases/pdb_ligs_std.vsdb -o fragment_subs_pdb.xlsx
+```
+It is also possible to specify the query directly as SMILES (-smi/--smiles) or SMARTS (-sma/--smarts) on the command-line:
+```bash
+python vsflow.py substructure -smi "FC1=CC=CC=C1" -d Databases/pdb_ligs_std.vsdb -o fragment_subs_pdb.csv
 ```
 ```bash
-python vsflow.py substructure -sma "[C,N]1CCCCC1" -d Databases/pdb_ligs_std.vsdb
+python vsflow.py substructure -sma "[C,N]1CCCCC1" -d Databases/pdb_ligs_std.vsdb -o fragment_subs_pdb.sdf
 ```
 **Please make sure to put the SMILES or SMARTS in double quotes.**  
 
+It is also possible to specify multiple SMILES or SMARTS at the same time, e.g.:
+```bash
+python vsflow.py substructure -smi "FC1=CC=CC=C1" -smi "C1=CN=CC=C1" -d Databases/pdb_ligs_std.vsdb -o fragment_subs_pdb.csv
+```
