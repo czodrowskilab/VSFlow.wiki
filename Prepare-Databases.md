@@ -40,6 +40,23 @@ python vsflow.py preparedb -h
   |--seed |            specify seed for random number generator, for reproducibility  |
  | --boost|            distributes conformer generation on all available threads of your cpu |
 
+
+|  Sequence   | Result                                                        |
+|-------------|---------------------------------------------------------------|
+| `a?c`       | Matches `abc`, `axc`, and `aac`. Does not match `ac`, `abbc`, | 
+|             | or `a/c`.                                                     |
+|-------------|---------------------------------------------------------------|
+| `a*c`       | Matches "ac", "abc" and "azzzzzzzc". Does not match "a/c".    |
+|-------------|---------------------------------------------------------------|
+| `foo...bar` | Matches "foobar", "fooxbar", and "fooz/blaz/rebar". Does not  |
+|             | match "fo/obar", "fobar" or "food/bark".                      |
+|-------------|---------------------------------------------------------------|
+| `....obj`   | Matches all files anywhere in the current hierarchy that end  |
+|             | in ".obj". Note that the first three periods are interpreted  |
+|             | as "...", and the fourth one is interpreted as a literal "."  |
+|             | character.                                                    |
+|-------------|---------------------------------------------------------------|
+
 ### Detailed Usage
 
 In the following examples, all ligands found in the PDB database (with ideal geometries) were used as input file. You can download the original file here: http://ligand-expo.rcsb.org/dictionaries/Components-pub.sdf.gz.  
