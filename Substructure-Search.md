@@ -46,3 +46,11 @@ With the above command, the two smiles are treated as separate queries. By speci
 ```bash
 python vsflow.py substructure -smi "FC1=CC=CC=C1" -smi "C1=CN=CC=C1" -d Databases/pdb_ligs_std.vsdb -o fragment_subs_pdb.csv --combine
 ```
+If the query molecules are provided as xlsx or csv file, VSFlow tries to automatically detect the molecule column (containing SMILES or InChI) as well as the separator and the header row. In case it does not work at some point, an error message is displayed. It is now possible to manually specify the necessary parameters:
+```bash
+python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb --header 2 --mol_column smiles --delimiter ","
+```
+When providing multiple query molecules at the same time, it may be useful to generate a dedicated output file for every query molecule with the -mf/--multfile flag:
+```bash
+python vsflow.py substructure -i examples/fragments.sdf -d Databases/pdb_ligs_std.vsdb -o fragment_subs_pdb.xlsx -mf
+```
