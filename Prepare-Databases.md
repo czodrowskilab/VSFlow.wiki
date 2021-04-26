@@ -13,16 +13,16 @@ python vsflow.py preparedb -h
 * -h, --help  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;          show this help message and exit  
 * -i, --input &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify path of input file [sdf, csv, xlsx] (required)  
 * -o , --output &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        specify name of output file [default: prep_database.vsdb]  
-  -int , --integrate &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   specify shortcut for database; saves database to $HOME/VSFlow_Databases  
-  -intg, --int_global &nbsp;&nbsp;&nbsp;  stores database in {path_to_script}/Databases instead of $HOME/VSFlow_Databases, can only be specified together with --integrate flag  
-  -s, --standardize&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     standardizes molecules, removes salts and associated charges  
-  -c, --conformers &nbsp;&nbsp;&nbsp;&nbsp;     generates multiple 3D conformers, required for mode shape  
-  -np , --nproc  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      specify number of processors to run application in multiprocessing mode  
-  --max_tauts   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         maximum number of tautomers to be enumerated during standardization process  
-  --nconfs   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;           maximal number of conformers generated  
-  --rms_thresh &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         if specified, only those conformations out of nconfs that are at least this different are retained (RMSD calculated on heavy atoms)  
-  --seed  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;              specify seed for random number generator, for reproducibility  
-  --boost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;              distributes conformer generation on all available threads of your cpu  
+* -int , --integrate &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   specify shortcut for database; saves database to $HOME/VSFlow_Databases  
+* -intg, --int_global &nbsp;&nbsp;&nbsp;  stores database in {path_to_script}/Databases instead of $HOME/VSFlow_Databases, can only be specified together with --integrate flag  
+* -s, --standardize&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     standardizes molecules, removes salts and associated charges  
+* -c, --conformers &nbsp;&nbsp;&nbsp;&nbsp;     generates multiple 3D conformers, required for mode shape  
+* -np , --nproc  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      specify number of processors to run application in multiprocessing mode  
+* --max_tauts   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         maximum number of tautomers to be enumerated during standardization process  
+* --nconfs   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;           maximal number of conformers generated  
+* --rms_thresh &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         if specified, only those conformations out of nconfs that are at least this different are retained (RMSD calculated on heavy atoms)  
+* --seed  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;              specify seed for random number generator, for reproducibility  
+* --boost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;              distributes conformer generation on all available threads of your cpu  
 
 |                     |             | 
 |---------------------|-------------|
