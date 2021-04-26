@@ -17,7 +17,7 @@ python vsflow.py preparedb -h
 
 ### Detailed Usage
 
-In the following examples, all ligands found in the PDB database (with ideal geometries) were used. You can download the original file here: http://ligand-expo.rcsb.org/dictionaries/Components-pub.sdf.gz.  
+In the following examples, all ligands found in the PDB database (with ideal geometries) were used as input file. You can download the original file here: http://ligand-expo.rcsb.org/dictionaries/Components-pub.sdf.gz.  
 
 With the following command, the input file is simply converted to a vsdb file, without performing any standardization or conformer generation:
 ```bash
