@@ -11,32 +11,33 @@ To display the help with all available arguments:
 ```bash
 python vsflow.py fpsim -h
 ```
+#### Arguments
 * -h, --help  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         show this help message and exit  
 * -i , --input  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify path of input file [sdf, csv, xlsx]  
-* -smi , --smiles  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    specify SMILES string on command line in double quotes  
-* -sma , --smarts      specify SMARTS string on command line in double quotes  
-* -d , --database      specify path of the database file [sdf or vsdb] or specify the shortcut for an integrated database  
-* -o , --output        specify name of output file [default: fingerprint.sdf]  
-* -m , --mode          choose a mode for similarity search [std, all_tauts, can_taut, no_std]  
-* -np , --nproc        Specify the number of processors used when the application is run in multiprocessing mode  
-* -f , --fingerprint   specify fingerprint to be used [rdkit, ecfp, fcfp, ap, tt, maccs], [default: fcfp]  
-* -r , --radius        specify radius of circular fingerprints ecfp and fcfp [default: 3]  
-* -nb , --nbits        specify bit size of fingerprints [default: 4096]  
-* -s , --similarity    specify fingerprint similarity metric to be used [tan, dice, cos, sok, russ, kulc, mcco, tver], [default: tan]  
-* -t , --top_hits      Maximum number of molecules with highest similarity to keep [default: 10]  
-* -c , --cutoff        specify cutoff value for similarity coefficient  
-* -nt , --ntauts       maximum number of query tautomers to be enumerated in mode all_tauts [default: 100]  
-* -mf, --multfile      generate separate output files for every query molecule
-* -p, --properties     if specified, calculated molecular properties are written to the output files  
-* --filter             specify property to filter screening results  
-* --mol_column         Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file if not automatically recognized  
-* --delimiter          Specify delimiter of csv file if not automatically recognized  
-* --header             Specify number of row in csv/xlsx file to be used as column names [default: 1, e.g. first row]  
-* --pdf                generate a pdf file for all results  
-* --simmap             generates similarity maps for supported fingerprints in pdf file  
-* --no_chiral          specify if chirality should not be considered  
-* --tver_alpha         specify alpha parameter (weighs database molecule) for Tversky similarity [default: 0.5]  
-* --tver_beta          specify beta parameter (weighs query molecule) for Tversky similarity [default: 0.5]  
+* -smi , --smiles  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    specify SMILES string on command line in double quotes  
+* -sma , --smarts   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  specify SMARTS string on command line in double quotes  
+* -d , --database  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    specify path of the database file [sdf or vsdb] or specify the shortcut for an integrated database  
+* -o , --output  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      specify name of output file [default: fingerprint.sdf]  
+* -m , --mode   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       choose a mode for similarity search [std, all_tauts, can_taut, no_std]  
+* -np , --nproc  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      Specify the number of processors used when the application is run in multiprocessing mode  
+* -f , --fingerprint&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   specify fingerprint to be used [rdkit, ecfp, fcfp, ap, tt, maccs], [default: fcfp]  
+* -r , --radius   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify radius of circular fingerprints ecfp and fcfp [default: 3]  
+* -nb , --nbits   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify bit size of fingerprints [default: 4096]  
+* -s , --similarity  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  specify fingerprint similarity metric to be used [tan, dice, cos, sok, russ, kulc, mcco, tver], [default: tan]  
+* -t , --top_hits  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    Maximum number of molecules with highest similarity to keep [default: 10]  
+* -c , --cutoff   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify cutoff value for similarity coefficient  
+* -nt , --ntauts   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    maximum number of query tautomers to be enumerated in mode all_tauts [default: 100]  
+* -mf, --multfile  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    generate separate output files for every query molecule
+* -p, --properties &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    if specified, calculated molecular properties are written to the output files  
+* --filter    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         specify property to filter screening results  
+* --mol_column   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file if not automatically recognized  
+* --delimiter   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       Specify delimiter of csv file if not automatically recognized  
+* --header     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        Specify number of row in csv/xlsx file to be used as column names [default: 1, e.g. first row]  
+* --pdf        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        generate a pdf file for all results  
+* --simmap    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         generates similarity maps for supported fingerprints in pdf file  
+* --no_chiral  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        specify if chirality should not be considered  
+* --tver_alpha  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify alpha parameter (weighs database molecule) for Tversky similarity [default: 0.5]  
+* --tver_beta   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify beta parameter (weighs query molecule) for Tversky similarity [default: 0.5]  
 
 ### Detailed Usage
 
@@ -99,6 +100,7 @@ SMILES (-smi/--smiles) or SMARTS (-sma/--smarts) can also be specified directly 
 python vsflow.py fpsim -smi "C1=CN=CC=C1" -d Databases/pdb_std.vsdb
 ```
 **Please make sure to put the SMILES and SMARTS in double quotes!**  
+
 It is also possible to specify multiple patterns at the same time, e.g:
 ```bash
 python vsflow.py fpsim -smi "C1=CN=CC=C1" -smi "FC1=CC=CC=C1" -d Databases/pdb_std.vsdb
@@ -116,5 +118,31 @@ VSFlow also offers the possibility to directly filter the screening results by s
 | number of heteroaromatic rings | nhet    |    nhet_3 |
 | topological polar surface area in A<sup>2</sup>| tpsa |    tpsa_80 |
 
-Please make sure to always separate the shortcut and the value with an underscore, as shown in the examples in the table. The value is understood as the uppeWith the following example, only those molecules with a Dice similarity higher than 0.5 and and 
- 
+Please make sure to always separate the shortcut and the value with an underscore, as shown in the examples in the table. Please note that the specified values are always considered as upper limit, e.g. nhac_5 means that only compounds with a maximum of 5 hydrogen acceptors are considered. In the following example, only those molecules with a Dice similarity higher than 0.5 and with a maximum cLogP of 2 are written to the output file, if any:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -s dice -c 0.5 --filter logp_2
+```
+It is also possible to specify multiple properties at the same time, e.g.:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -s dice -c 0.5 --filter logp_2 --filter mw_400
+```
+By default, the chirality of molecules is considered when generating fcfp, ecfp, atom pairs and topological fingerprints, e.g. two enantiomers  will have different fingerprints. This can be changed with the --no_chiral flag:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb --no_chiral
+```
+VSFlow offers the possibility to visualize the screening results as PDF file (--pdf flag) with 2D depictions of the molecules. In the following example, a PDF file containing the screening results along with some annotations, including the similarity value, the used fingerprint and the used similarity metric is generated in addition to the SD file:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -o frags_sim.sdf --pdf
+```
+If the --simmap flag is additionally specified, RDKit similarity maps are generated along with the 2D depiction of the molecule in the PDF file:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -o frags_sim.sdf --pdf --simmap
+```
+Note: similarity maps can not be generated for MACCS keys and when using the Tversky similarity metric. Instead, only a 2D depiction of the molecule is written to the PDF file.  
+
+With the -p/--properties flag, all properties listed in the above table are additionally written to every results molecule in all output files:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -o frags_sim.sdf --pdf --simmap -p
+```
+
+### Usage of -m/--mode argument
