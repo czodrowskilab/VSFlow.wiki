@@ -11,6 +11,25 @@ To display the help with all available arguments:
 ```bash
 python vsflow.py substructure -h
 ```
+#### Arguments
+* -h, --help        show this help message and exit
+* -i , --input      specify path of input file [sdf, csv, xlsx]
+* -smi , --smiles   specify SMILES string on command line in double quotes
+* -sma , --smarts   specify SMARTS string on command line in double quotes
+* -d , --database   specify path of the database file [sdf or vsdb] or specify the shortcut for an integrated database
+* -o , --output     specify name of output file [default: substructure.sdf]
+* -m , --mode       choose a mode for substructure search [std, all_tauts, can_taut, no_std]
+* -np , --nproc     Specify the number of processors used when the application is run in multiprocessing mode.
+* -fm, --fullmatch  when specified, only full matches are returned
+* -p, --properties  if specified, calculated molecular properties are written to the output files
+* -nt , --ntauts    maximum number of query tautomers to be enumerated in mode all_tauts [default: 100]
+* -mf, --multfile   generate separate output files for every query molecule
+* --filter          specify property to filter screening results
+* --mol_column      Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file if not automatically recognized
+* --delimiter       Specify delimiter of csv file if not automatically recognized
+* --header          Specify number of row in csv/xlsx file to be used as column names [default: 1, e.g. first row]
+* --pdf             generate a pdf file for all results
+* --combine         if specified, multiple arguments provided via -smi or -sma are combined to one query
 
 ### Detailed Usage
 
