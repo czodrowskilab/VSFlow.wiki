@@ -121,7 +121,7 @@ The above command performs the substructure search using 12 threads of your syst
 
 The substructure search can be performed using different modes (std, all_tauts, can_taut, no_std) which can be specified with the -m/--mode argument. By default, the mode "std" is selected. To properly use the different modes, the database must be prepared and standardized with the "preparedb" functionality of VSFlow (see Page 'Prepare Databases'). Here is an overview what the respective modes does:
 
-* std: standardizes (molvs standardization, removing of salt and neutralizing charges) query molecules, uses standardized database molecules for substructure search if database is properly prepared
+* std: standardizes (molvs standardization, removing of salt and neutralizing charges) query molecules, uses standardized database molecules for substructure search if database is standardized 
 * all_tauts: standardizes query molecules and generates a maximum of n tautomers (default: n=100, can be changed with -nt/--ntauts argument) for all query molecules, performs substructure search with all query tautomers on standardized database molecules if database is standardized
 * can_taut: standardizes query molecules and generates the canonical tautomer (according to molvs) for each query molecule, performs the substructure search with the canonical query tautomer on the canonical tautomer of the database molecules if database is standardized
 * no_std: no standardization of query molecules
@@ -131,7 +131,7 @@ The different modes are useful to overcome issues arising from different molecul
 ```bash
 python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf -fm -m can_taut
 ```
- 
+When using the mode "all_taut", all possible tautomers (up to 100 by default, may be changed with -nt/--ntauts argument) of the query molecules are used for the substructure search. This may help to identify matching compounds particularly if the database is not standardized.
 
 
 
