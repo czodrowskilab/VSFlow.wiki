@@ -42,6 +42,10 @@ python vsflow.py fpsim -h
 
 To perform a basic similarity search, simply specify an input file containing the query molecules (-i/--input) and a database file (-d/--database):
 ```bash
+python vsflow.py fpsim -i {sdf, xlsx, csv, smi, sma, ich} -d {sdf, sdf.gz, vsdb}
+```
+You can try it with some example files provided in the repository:
+```bash
 python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb 
 ```
 If no output file is specified, the results are written to an SD file named fingerprint.sdf. By default, a 4096 bit feature Morgan Fingerprint with radius 3 (FCFP6-like fingerprint) is used and the similarity is calculated with the Tanimoto metric. The 10 most similar compounds per query molecule are written to the output file by default. All of this may be changed with the appropriate arguments, e.g.:
@@ -76,6 +80,12 @@ python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -s di
 ```
 In the above case, only database molecules with a Dice similarity greater than 0.6 are returned, if any.  
 
+When using the non-symmetrical Tversky similarity, the Tversky alpha parameter (--tver_alpha, weighs the query molecule, default is 0.5) and the Tversky beta parameter (--tver_beta, weighs the database molecule, default is 0.5) can additionally be adjusted:
+
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -s tver --tver_alpha 0.7 --tver_beta 0.3
+```
+
 When providing numerous queries at the same time, it might be useful to generate separate output files for each query molecule with the -mf/--multfile flag:
 ```bash
 python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -t 20 -mf
@@ -84,3 +94,13 @@ Instead of SD files, the query molecules may be also read from csv or excel file
 ```bash
 python vsflow.py fpsim -i examples/fragments.csv -d Databases/pdb_std.vsdb --delimiter "," --header 1 --mol_column smiles
 ```
+SMILES (-smi/--smiles) or SMARTS (-sma/--smarts) can also be specified directly on the command-line, e.g.:
+```bash
+python vsflow.py fpsim -smi "C1=CN=CC=C1" -d Databases/pdb_std.vsdb
+```
+**Please make sure to put the SMILES and SMARTS in double quotes!**  
+It is also possible to specify multiple patterns at the same time, e.g:
+```bash
+python vsflow.py fpsim -smi "C1=CN=CC=C1" -smi "FC1=CC=CC=C1" -d Databases/pdb_std.vsdb
+```
+VSFlow also offers the possibility to directly filter the screening results by some common physicochemical properties using the --filter argument. The following table summarizes the supported properties along with some examples:
