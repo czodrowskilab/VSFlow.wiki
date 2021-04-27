@@ -54,4 +54,26 @@ When providing multiple query molecules at the same time, it may be useful to ge
 ```bash
 python vsflow.py substructure -i examples/fragments.sdf -d Databases/pdb_ligs_std.vsdb -o fragment_subs_pdb.xlsx -mf
 ```
-In the above case, three excel files (1-3) containing the results for the respective query are generated.
+In the above case, three excel files (1-3) containing the results for the respective query are generated.  
+
+VSFlow also offers the possibility to directly filter the results by some physicochemical properties with the --filter argument, e.g.:
+```bash
+python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf --filter mw_300
+```
+With the above command, only those substructure results with a maximum molecular weight of 300 Da are written to the output file. In the following table, the supported properties and their shortcuts are summarized:
+| property        | shortcut           | example  |
+| ------------- |-------------| -----|
+| Molecular Weight in Da     | mw | mw_300 |
+| cLogP value     | logp     |   logp_1.5 |
+| number of H donors|    nhdo   |    nhdo_3 |
+| number of H acceptors |  nhac     |   nhac_5 |
+| number of rotatable bonds| nrob    |    nrob_5 |
+| number of aromatic rings | naro      |    naro_3|
+| number of heteroaromatic rings | nhet    |    nhet_3 |
+| topological polar surface area in A<sup>2</sup>| tpsa |    tpsa_80 |
+
+Make sure to separate the shortcut for the property and the value with an underscore (see examples in the table). Please note that the specified values are always considered as upper limit, e.g. nhac_5 means that only compounds with a maximum of 5 hydrogen acceptors are considered. It is also possible to combine several properties, e.g.:
+```bash
+python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf --filter mw_400 --filter logp_3
+```
+With the above statement, only those database compounds containing the respective substructure and possessing a maximum molecular weight of 400 Da and a maximum clogP of 3 are written to the output file.
