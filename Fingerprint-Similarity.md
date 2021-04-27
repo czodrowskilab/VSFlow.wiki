@@ -103,4 +103,18 @@ It is also possible to specify multiple patterns at the same time, e.g:
 ```bash
 python vsflow.py fpsim -smi "C1=CN=CC=C1" -smi "FC1=CC=CC=C1" -d Databases/pdb_std.vsdb
 ```
-VSFlow also offers the possibility to directly filter the screening results by some common physicochemical properties using the --filter argument. The following table summarizes the supported properties along with some examples:
+VSFlow also offers the possibility to directly filter the screening results by some common physicochemical properties using the --filter argument. The following table summarizes the supported properties and their shortcuts together with some examples:
+##### Property table
+| property        | shortcut           | example  |
+| :------------- |-------------| -----|
+| Molecular Weight in Da     | mw | mw_300 |
+| cLogP value     | logp     |   logp_1.5 |
+| number of H donors|    nhdo   |    nhdo_3 |
+| number of H acceptors |  nhac     |   nhac_5 |
+| number of rotatable bonds| nrob    |    nrob_5 |
+| number of aromatic rings | naro      |    naro_3|
+| number of heteroaromatic rings | nhet    |    nhet_3 |
+| topological polar surface area in A<sup>2</sup>| tpsa |    tpsa_80 |
+
+Please make sure to always separate the shortcut and the value with an underscore, as shown in the examples in the table. The value is understood as the uppeWith the following example, only those molecules with a Dice similarity higher than 0.5 and and 
+ 
