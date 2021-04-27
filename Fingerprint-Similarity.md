@@ -11,32 +11,32 @@ To display the help with all available arguments:
 ```bash
 python vsflow.py fpsim -h
 ```
-* -h, --help           show this help message and exit  
-  -i , --input         specify path of input file [sdf, csv, xlsx]  
-  -smi , --smiles      specify SMILES string on command line in double quotes  
-  -sma , --smarts      specify SMARTS string on command line in double quotes  
-  -d , --database      specify path of the database file [sdf or vsdb] or specify the shortcut for an integrated database  
-  -o , --output        specify name of output file [default: fingerprint.sdf]  
-  -m , --mode          choose a mode for similarity search [std, all_tauts, can_taut, no_std]  
-  -np , --nproc        Specify the number of processors used when the application is run in multiprocessing mode  
-  -f , --fingerprint   specify fingerprint to be used [rdkit, ecfp, fcfp, ap, tt, maccs], [default: fcfp]  
-  -r , --radius        specify radius of circular fingerprints ecfp and fcfp [default: 3]  
-  -nb , --nbits        specify bit size of fingerprints [default: 4096]  
-  -s , --similarity    specify fingerprint similarity metric to be used [tan, dice, cos, sok, russ, kulc, mcco, tver], [default: tan]  
-  -t , --top_hits      Maximum number of molecules with highest similarity to keep [default: 10]  
-  -c , --cutoff        specify cutoff value for similarity coefficient  
-  -nt , --ntauts       maximum number of query tautomers to be enumerated in mode all_tauts [default: 100]  
-  -mf, --multfile      generate separate output files for every query molecule
-  -p, --properties     if specified, calculated molecular properties are written to the output files  
-  --filter             specify property to filter screening results  
-  --mol_column         Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file if not automatically recognized  
-  --delimiter          Specify delimiter of csv file if not automatically recognized  
-  --header             Specify number of row in csv/xlsx file to be used as column names [default: 1, e.g. first row]  
-  --pdf                generate a pdf file for all results  
-  --simmap             generates similarity maps for supported fingerprints in pdf file  
-  --no_chiral          specify if chirality should not be considered  
-  --tver_alpha         specify alpha parameter (weighs database molecule) for Tversky similarity [default: 0.5]  
-  --tver_beta          specify beta parameter (weighs query molecule) for Tversky similarity [default: 0.5]  
+* -h, --help  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         show this help message and exit  
+* -i , --input  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify path of input file [sdf, csv, xlsx]  
+* -smi , --smiles  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    specify SMILES string on command line in double quotes  
+* -sma , --smarts      specify SMARTS string on command line in double quotes  
+* -d , --database      specify path of the database file [sdf or vsdb] or specify the shortcut for an integrated database  
+* -o , --output        specify name of output file [default: fingerprint.sdf]  
+* -m , --mode          choose a mode for similarity search [std, all_tauts, can_taut, no_std]  
+* -np , --nproc        Specify the number of processors used when the application is run in multiprocessing mode  
+* -f , --fingerprint   specify fingerprint to be used [rdkit, ecfp, fcfp, ap, tt, maccs], [default: fcfp]  
+* -r , --radius        specify radius of circular fingerprints ecfp and fcfp [default: 3]  
+* -nb , --nbits        specify bit size of fingerprints [default: 4096]  
+* -s , --similarity    specify fingerprint similarity metric to be used [tan, dice, cos, sok, russ, kulc, mcco, tver], [default: tan]  
+* -t , --top_hits      Maximum number of molecules with highest similarity to keep [default: 10]  
+* -c , --cutoff        specify cutoff value for similarity coefficient  
+* -nt , --ntauts       maximum number of query tautomers to be enumerated in mode all_tauts [default: 100]  
+* -mf, --multfile      generate separate output files for every query molecule
+* -p, --properties     if specified, calculated molecular properties are written to the output files  
+* --filter             specify property to filter screening results  
+* --mol_column         Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file if not automatically recognized  
+* --delimiter          Specify delimiter of csv file if not automatically recognized  
+* --header             Specify number of row in csv/xlsx file to be used as column names [default: 1, e.g. first row]  
+* --pdf                generate a pdf file for all results  
+* --simmap             generates similarity maps for supported fingerprints in pdf file  
+* --no_chiral          specify if chirality should not be considered  
+* --tver_alpha         specify alpha parameter (weighs database molecule) for Tversky similarity [default: 0.5]  
+* --tver_beta          specify beta parameter (weighs query molecule) for Tversky similarity [default: 0.5]  
 
 ### Detailed Usage
 
@@ -52,7 +52,7 @@ With the above statement, a non-feature Morgan Fingerprint (-f/--fingerprint) wi
 
 #### Fingerprints
 
-* fcfp: FCFP-like Morgan fingerprint from the RDKit (extended connectivity fingerprint with pharmacophore definitions, circular fingerprint)
+* fcfp: FCFP-like Morgan fingerprint from the RDKit (extended connectivity fingerprint with pharmacophore feature definitions, circular fingerprint)
 * ecfp: ECFP-like Morgan fingerprint from the RDKit (extended connectivity fingerprint, circular fingerprint)
 * rdkit: RDKit fingerprint (Daylight-like fingerprint, substructure fingerprint)
 * ap: Atom Pairs fingerprint from the RDKit
@@ -74,4 +74,9 @@ It is also possible to provide a cutoff value (-c/--cutoff) for the respective s
 ```bash
 python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -s dice -c 0.6
 ```
-In the above case, only database molecules with a Dice similarity greater than 0.6 are returned, if any.
+In the above case, only database molecules with a Dice similarity greater than 0.6 are returned, if any.  
+
+When providing numerous queries at the same time, it might be useful to generate separate output files for each query molecule with -mf/--multfile flag:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -t 20 -mf
+```
