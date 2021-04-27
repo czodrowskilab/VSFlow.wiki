@@ -61,8 +61,10 @@ VSFlow also offers the possibility to directly filter the results by some physic
 python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf --filter mw_300
 ```
 With the above command, only those substructure results with a maximum molecular weight of 300 Da are written to the output file. In the following table, the supported properties and their shortcuts are summarized:
+
+##### Property table
 | property        | shortcut           | example  |
-| ------------- |-------------| -----|
+| :------------- |-------------| -----|
 | Molecular Weight in Da     | mw | mw_300 |
 | cLogP value     | logp     |   logp_1.5 |
 | number of H donors|    nhdo   |    nhdo_3 |
@@ -76,4 +78,17 @@ Make sure to separate the shortcut for the property and the value with an unders
 ```bash
 python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf --filter mw_400 --filter logp_3
 ```
-With the above statement, only those database compounds containing the respective substructure and possessing a maximum molecular weight of 400 Da and a maximum clogP of 3 are written to the output file.
+With the above statement, only those database compounds containing the respective substructure and possessing a maximum molecular weight of 400 Da and a maximum clogP of 3 are written to the output file.  
+
+It is also possible to return only full matches, e.g. only compounds fully similar to the queries (in fact it is no longer a substructure search then, but perhaps useful sometimes), by specifying the -fm/--fullmatch flag:
+```bash
+python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf -fm
+```
+In addition to the sdf/xlsx/csv output files, VSFlow can also generate a PDF file for the substructure results with 2D depiction of the molecule structure, highlighting of the substructure and annotation of molecular properties. Simply specify the --pdf flag:
+```bash
+python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf --pdf
+```
+If the -p/--properties is specified, all properties listed in the above table are additionally written to all output files:
+```bash
+python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf --pdf -p
+```
