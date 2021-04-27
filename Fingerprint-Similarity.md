@@ -40,7 +40,7 @@ python vsflow.py fpsim -h
 
 ### Detailed Usage
 
-To perform a basic similarity search, simply specify an input file containing the query molecules and a database file:
+To perform a basic similarity search, simply specify an input file containing the query molecules (-i/--input) and a database file (-d/--database):
 ```bash
 python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb 
 ```
@@ -76,7 +76,11 @@ python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -s di
 ```
 In the above case, only database molecules with a Dice similarity greater than 0.6 are returned, if any.  
 
-When providing numerous queries at the same time, it might be useful to generate separate output files for each query molecule with -mf/--multfile flag:
+When providing numerous queries at the same time, it might be useful to generate separate output files for each query molecule with the -mf/--multfile flag:
 ```bash
 python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -t 20 -mf
+```
+Instead of SD files, the query molecules may be also read from csv or excel files (containing the molecule as SMILES or InCHI representations). VSFlow will try to recognize the separator (for csv files) as well as the header and the column containing the molecule automatically. However, if things go wrong, it is possible to specify all necessary parameters separately:
+```bash
+python vsflow.py fpsim -i examples/fragments.csv -d Databases/pdb_std.vsdb --delimiter "," --header 1 --mol_column smiles
 ```
