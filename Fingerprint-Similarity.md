@@ -40,3 +40,38 @@ python vsflow.py fpsim -h
 
 ### Detailed Usage
 
+To perform a basic similarity search, simply specify an input file containing the query molecules and a database file:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb 
+```
+If no output file is specified, the results are written to an SD file named fingerprint.sdf. By default, a 4096 bit feature Morgan Fingerprint with radius 3 (FCFP6-like fingerprint) is used and the similarity is calculated with the Tanimoto metric. The 10 most similar compounds per query molecule are written to the output file by default. All of this may be changed with the appropriate arguments, e.g.:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -f ecfp -r 2 -nb 2048 -s dice -t 20 -o frag_sim.xlsx
+```
+With the above statement, a non-feature Morgan Fingerprint (-f/--fingerprint) with 2048 bits (-nb/--nbits) and radius 2 (-r/--radius), a so called ECFP4-like fingerprint, is used. Similarities are calculated with the Dice metric (-s/--similarity) and the 20 most similar compounds (-t/--top_hits) are written to the output excel file named frag_sim.xlsx (-o/--output). In the following, the implemented fingerprints and similarity metrics and their shortcuts are listed:
+
+#### Fingerprints
+
+* fcfp: FCFP-like Morgan fingerprint from the RDKit (extended connectivity fingerprint with pharmacophore definitions, circular fingerprint)
+* ecfp: ECFP-like Morgan fingerprint from the RDKit (extended connectivity fingerprint, circular fingerprint)
+* rdkit: RDKit fingerprint (Daylight-like fingerprint, substructure fingerprint)
+* ap: Atom Pairs fingerprint from the RDKit
+* tt: Topological Torsion fingerprint from the RDKit
+* maccs: SMARTS-based implementation of the 166 public MACCS key from the RDKit
+
+#### Similarity Metrics
+
+* tan: Tanimoto Similarity
+* dice: Dice Similarity
+* cos: Cosine Similarity
+* sok: Sokal Similarity
+* russ: Russel Similarity
+* kulc: Kulczynski Similarity
+* mcco: McConnaughey Similarity 
+* tver: Tversky Similarity
+
+It is also possible to provide a cutoff value (-c/--cutoff) for the respective similarity metric. The cutoff value must be between 0 and 1. Only compounds with a similarity higher than the cutoff value are now returned and written to the output file, e.g.:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -s dice -c 0.6
+```
+In the above case, only database molecules with a Dice similarity greater than 0.6 are returned, if any.
