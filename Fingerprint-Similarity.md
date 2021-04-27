@@ -144,5 +144,9 @@ With the -p/--properties flag, all properties listed in the above table are addi
 ```bash
 python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -o frags_sim.sdf --pdf --simmap -p
 ```
+When screening numerous query molecules in large compound databases, it might be useful to parallelize the similarity search on multiple threads with the -np/--nproc argument:
+```bash
+python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -o frags_sim.sdf -np 12
+```
 
 ### Usage of -m/--mode argument
