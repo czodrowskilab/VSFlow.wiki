@@ -119,7 +119,7 @@ The above command performs the substructure search using 12 threads of your syst
 
 ### Usage of -m/--mode argument
 
-The substructure search can be performed using different modes (std, all_tauts, can_taut, no_std) which can be specified with the -m/--mode argument. By default, the mode "std" is selected. To properly use the different modes, the database must be prepared and standardized with the "preparedb" functionality of VSFlow (see Page 'Prepare Databases'). Here is an overview what the respective modes does:
+The substructure search can be performed using different modes (std, all_tauts, can_taut, no_std) which can be specified with the -m/--mode argument. By default, the mode "std" is selected. To properly use the different modes, the database should be standardized with the "preparedb" functionality of VSFlow (see Page 'Prepare Databases'). Here is an overview what the respective modes does:
 
 * std: standardizes (molvs standardization, removing of salt and neutralizing charges) query molecules, uses standardized database molecules for substructure search if database is standardized 
 * all_tauts: standardizes query molecules and generates a maximum of n tautomers (default: n=100, can be changed with -nt/--ntauts argument) for all query molecules, performs substructure search with all query tautomers on standardized database molecules if database is standardized
