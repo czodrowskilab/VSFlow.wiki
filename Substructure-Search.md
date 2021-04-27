@@ -111,3 +111,28 @@ If the -p/--properties is specified, all properties listed in the above table ar
 ```bash
 python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf --pdf -p
 ```
+For larger databases and numerous queries, it might be useful to parallelize the substructure search with the -np/--nproc argument on multiple threads. VSFlow makes sure you do not use more threads than available:
+```bash
+python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf -np 12
+```
+The above command performs the substructure search using 12 threads of your system. Parallelization is done with Python's built-in multiprocessing capabilities.
+
+### Usage of -m/--mode argument
+
+The substructure search can be performed using different modes (std, all_tauts, can_taut, no_std) which can be specified with the -m/--mode argument. By default, the mode "std" is selected. To properly use the different modes, the database must be prepared and standardized with the "preparedb" functionality of VSFlow (see Page 'Prepare Databases'). Here is an overview what the respective modes does:
+
+* std: standardizes (molvs standardization, removing of salt and neutralizing charges) query molecules, uses standardized database molecules for substructure search if database is properly prepared
+* all_tauts: standardizes query molecules and generates a maximum of n tautomers (default: n=100, can be changed with -nt/--ntauts argument) for all query molecules, performs substructure search with all query tautomers on standardized database molecules if database is standardized
+* can_taut: standardizes query molecules and generates the canonical tautomer (according to molvs) for each query molecule, performs the substructure search with the canonical query tautomer on the canonical tautomer of the database molecules if database is standardized
+* no_std: no standardization of query molecules
+
+The different modes are useful to overcome issues arising from different molecule representations between query and database molecules. For example, the mode "can_taut" using the canonical tautomer may be useful to properly identify identical compounds despite being represented in different tautomeric states. To do so, run the substructure search in mode "can_taut" and return only full matches (see also above):
+
+```bash
+python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf -fm -m can_taut
+```
+ 
+
+
+
+
