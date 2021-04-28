@@ -33,7 +33,7 @@ In the following, to demonstrate the usage in more detail, all FDA-approved drug
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim
 ```
 It is sufficient to specify a prefix for the output file. The results are always written to an SD file and in case you provide multiple query molecules at the same time, a separate output file for each query molecule is always generated. In the above case, one file named XED_sim_1.sdf is generated containing the 10 most similar database compounds with the 3D coordinates of the preferred conformer. Additionally, an SD file containing the 3D coordinates of the query molecule is always generated (named XED_sim_1_query.sdf).  
-The above search takes a couple of minutes because it is only run on a single core. It is generally recommended to parallelize the shape search on multiple cores using the -np/--nproc argument to speed things up:
+The above search takes a couple of minutes because it is only run on a single core. It is generally recommended to parallelize the shape search on multiple cores using the -np/--nproc argument to speed things up, e.g. on 6 cores:
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 6
 ```
@@ -41,7 +41,11 @@ VSFlow takes care you do not use more cores than available on your system. Pytho
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 6 --boost
 ```
-
-
+Caveat: Please make sure you do not run other important stuff at the same time because your machine may slow down!
+Parallelizing only the alignment step via RDKit's C++ code is also possible when using only one core:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim --boost
+```
+By default, 
 
 
