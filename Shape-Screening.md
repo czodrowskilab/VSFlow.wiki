@@ -99,6 +99,8 @@ The pharmacophore fingerprint may be further customized regarding the pharmacoph
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 --pharm_feats basic
 ```
+You can have a deeper look into the pharmacophore definition files (.fdef) in the resources folder in the repository to see which SMARTS are used to define pharmacophores.  
+
 VSFlow offers the possibility to quickly visualize the shape screening results as PDF (--pdf flag) and/or PyMOL (--pymol) file:
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 --pdf --pymol
