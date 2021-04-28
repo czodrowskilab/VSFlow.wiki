@@ -41,11 +41,42 @@ VSFlow takes care you do not use more cores than available on your system. Pytho
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 6 --boost
 ```
-Caveat: Please make sure you do not run other important stuff at the same time because your machine may slow down!
+**Caveat: Please make sure you do not run other important stuff at the same time because your machine may slow down!**
 Parallelizing only the alignment step via RDKit's C++ code is also possible when using only one core:
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim --boost
 ```
-By default, 
+By default, the 10 most similar compounds for each query molecule are written to the output SD file. This may be changed with -t/--top_hits argument, e.g. to return the 20 most similar compounds:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 -t 20
+```
+The default method for the alignment of the query conformer(s) to the database conformers is via MMFF atom types and charges. This may be changed to use calculated Crippen atomic logP contributions for the alignment instead with the -a/--align_method argument:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 -a crippen
+```
+The Combo score is used by default to identify the most similar compounds. The combo score is the mean value of the shape similarity and the 3D pharmacophore fingerprint similarity. Instead, it is also possible to use the shape similarity or 3D pharmacophore similarity on its own via the -s/--score argument:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 -s shape
+```
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 -s pharmacophore
+```
+Instead of simply returning the n most similar compounds, it is also possible to provide a cutoff value (between 0 and 1) for the respective score using the -c/--cutoff argument:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 -s shape -c 0.6
+```
+In the above case, only database compounds with a shape similarity higher than 0.6 are written to the output file(s), if any.  
+
+The shape similarity is calculated according to the Shape Tanimoto metric by default. Instead, the Shape Protrude (shortcut: protr) or Shape Tversky metric (shortcut tver) may be used with the --shape_simi argument:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 --shape_simi protr
+```
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 --shape_simi tver
+```
+When using the non-symmetrical Shape Tversky metric, the alpha parameter (default = 0.5, weighs the query molecule) and the beta parameter (default = 0.5, weighs the database molecule) can additionally be adjusted, e.g.:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 --shape_simi tver --tver_alpha 0.95 --tver_beta 0.05
+```
 
 
