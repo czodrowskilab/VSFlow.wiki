@@ -78,5 +78,21 @@ When using the non-symmetrical Shape Tversky metric, the alpha parameter (defaul
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 --shape_simi tver --tver_alpha 0.95 --tver_beta 0.05
 ```
-In a comparable manner, the metric used to calculate the 3D pharmacophore fingerprint similarity can be adjusted independently 
+In a comparable manner, the metric used to calculate the 3D pharmacophore fingerprint similarity can be adjusted independently:
 
+#### Similarity Metrics for 3D pharmacophore fingerprints
+
+* tan: Tanimoto Similarity
+* dice: Dice Similarity
+* cos: Cosine Similarity
+* sok: Sokal Similarity
+* russ: Russel Similarity
+* kulc: Kulczynski Similarity
+* mcco: McConnaughey Similarity 
+* tver: Tversky Similarity
+
+Simply pass the respective shortcut to the --pharm_simi argument, for example:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 -pharm_simi dice
+```
+The pharmacophore fingerprint may be further customized
