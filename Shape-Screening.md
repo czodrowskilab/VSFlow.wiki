@@ -103,3 +103,7 @@ VSFlow offers the possibility to quickly visualize the shape screening results a
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 --pdf --pymol
 ```
+The PDF file contains 2D depictions of the molecules. Additionally, the combo score, the shape similarity coefficient and the 3D pharmacophore fingerprint similarity value are annotated. The PyMOL file visualizes the 3D overlay of the query molecule and the returned database molecules.
+
+### Usage with 2D query molecules
+
