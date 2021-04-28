@@ -21,23 +21,23 @@ python vsflow.py fpsim -h
 * -m , --mode   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       choose a mode for similarity search [std, all_tauts, can_taut, no_std]  
 * -np , --nproc  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      Specify the number of processors used when the application is run in multiprocessing mode  
 * -f , --fingerprint&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   specify fingerprint to be used [rdkit, ecfp, fcfp, ap, tt, maccs], [default: fcfp]  
-* -r , --radius   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify radius of circular fingerprints ecfp and fcfp [default: 3]  
-* -nb , --nbits   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify bit size of fingerprints [default: 4096]  
+* -r , --radius   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify radius of circular fingerprints ecfp and fcfp [default: 3]  
+* -nb , --nbits   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify bit size of fingerprints [default: 4096]  
 * -s , --similarity  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  specify fingerprint similarity metric to be used [tan, dice, cos, sok, russ, kulc, mcco, tver], [default: tan]  
-* -t , --top_hits  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    Maximum number of molecules with highest similarity to keep [default: 10]  
-* -c , --cutoff   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify cutoff value for similarity coefficient  
-* -nt , --ntauts   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    maximum number of query tautomers to be enumerated in mode all_tauts [default: 100]  
+* -t , --top_hits  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    Maximum number of molecules with highest similarity to keep [default: 10]  
+* -c , --cutoff   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify cutoff value for similarity coefficient  
+* -nt , --ntauts   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    maximum number of query tautomers to be enumerated in mode all_tauts [default: 100]  
 * -mf, --multfile  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    generate separate output files for every query molecule
-* -p, --properties &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    if specified, calculated molecular properties are written to the output files  
-* --filter    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         specify property to filter screening results  
-* --mol_column   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file if not automatically recognized  
-* --delimiter   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       Specify delimiter of csv file if not automatically recognized  
-* --header     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        Specify number of row in csv/xlsx file to be used as column names [default: 1, e.g. first row]  
-* --pdf        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        generate a pdf file for all results  
-* --simmap    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         generates similarity maps for supported fingerprints in pdf file  
-* --no_chiral  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        specify if chirality should not be considered  
-* --tver_alpha  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify alpha parameter (weighs database molecule) for Tversky similarity [default: 0.5]  
-* --tver_beta   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify beta parameter (weighs query molecule) for Tversky similarity [default: 0.5]  
+* -p, --properties &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    if specified, calculated molecular properties are written to the output files  
+* --filter    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         specify property to filter screening results  
+* --mol_column   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file if not automatically recognized  
+* --delimiter   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       Specify delimiter of csv file if not automatically recognized  
+* --header     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        Specify number of row in csv/xlsx file to be used as column names [default: 1, e.g. first row]  
+* --pdf        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        generate a pdf file for all results  
+* --simmap    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         generates similarity maps for supported fingerprints in pdf file  
+* --no_chiral  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        specify if chirality should not be considered  
+* --tver_alpha  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify alpha parameter (weighs database molecule) for Tversky similarity [default: 0.5]  
+* --tver_beta   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify beta parameter (weighs query molecule) for Tversky similarity [default: 0.5]  
 
 ### Detailed Usage
 
@@ -150,3 +150,17 @@ python vsflow.py fpsim -i examples/fragments.sdf -d Databases/pdb_std.vsdb -o fr
 ```
 
 ### Usage of -m/--mode argument
+
+The similarity search can be performed using different modes (std, all_tauts, can_taut, no_std) which can be specified with the -m/--mode argument. By default, the mode "std" is selected. To properly use the different modes, the database should be standardized with the "preparedb" functionality of VSFlow (see Page 'Prepare Databases'). Here is an overview what the respective modes does:
+
+* std: standardizes (molvs standardization, removing of salt and neutralizing charges) query molecules, uses standardized database molecules for similarity search if database is standardized 
+* all_tauts: standardizes query molecules and generates a maximum of n tautomers (default: n=100, can be changed with -nt/--ntauts argument) for all query molecules, performs similarity search with all query tautomers on standardized database molecules if database is standardized
+* can_taut: standardizes query molecules and generates the canonical tautomer (according to molvs) for each query molecule, performs the similarity search with the canonical query tautomer on the canonical tautomer of the database molecules if database is standardized
+* no_std: no standardization of query molecules
+
+The different modes are useful to overcome issues arising from different molecule representations between query and database molecules. For example, the mode "can_taut" using the canonical tautomer may be useful to properly identify identical compounds despite being represented in different tautomeric states:
+
+```bash
+python vsflow.py fpsim -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o frags_canon.sdf -m can_taut
+```
+When using the mode "all_taut", all possible tautomers (up to 100 by default, may be changed with -nt/--ntauts argument) of the query molecules are used for the similarity search. This may help to identify similar compounds particularly if the database is not standardized.
