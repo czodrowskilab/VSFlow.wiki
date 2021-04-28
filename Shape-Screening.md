@@ -12,7 +12,7 @@ VSFlow contains a tool to screen compound databases based on shape similarity be
 
 In Step 1, 3D conformers for the 2D query molecules are generated and optimized with the MMFF94 forcefield. A user-specified number of low energy conformer(s) (by default only the lowest energy conformer) are returned for the next steps. In Step 2, all conformers of each query molecule are aligned to all conformers of each database molecule (MMFF94 force field parameters or Crippen atomic logP contributions). In Step 3, for every conformer pair the shape similarity is calculated (TanimotoDist, TverskyShape or ProtrudeDist) and the most similar conformer pair for every query/database molecule pair is selected. In Step 4, for the most similar conformer pair selected in Step 3 a 3D pharmacophore fingerprint is generated and in step 5 the fingerprint similarity is calculated. In Step 6, a "Combo" score is calculated as average of the shape similarity and pharmacophore similarity. This combo score is used to rank the database molecules in Step 7.  
 
-The main usage of the tool may be the screening of query molecules in a single, biologically active conformation - for example ligands from the PDB database – against a database containing compounds in multiple conformations.
+The main usage of the tool may be the screening of query molecules in a single, biologically active conformation – for example ligands from the PDB database – against a database containing compounds in multiple conformations.
 
 ### General Usage
 
@@ -106,4 +106,20 @@ python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim 
 The PDF file contains 2D depictions of the molecules. Additionally, the combo score, the shape similarity coefficient and the 3D pharmacophore fingerprint similarity value are annotated. The PyMOL file visualizes the 3D overlay of the query molecule and the returned database molecules.
 
 ### Usage with 2D query molecules
+
+The query compounds can also be provided as 2D representations. VSFlow automatically recognizes the 2D structures and generates 3D conformers for them, e.g. it is also possible to specify a mixed 2D/3D input file as query. By default, 100 conformers for each 2D query molecule are generated and optimized with the MMFF94 force field. Only the lowest energy conformer is used for the subsequent shape screening by default. This may be changed with the --nconfs and --keep_confs arguments:
+```bash
+python vsflow.py shape -i examples/sample2D.sdf -d examples/fda_prep.vsdb -o sample_sim -np 12 --nconfs 300 --keep_confs 5
+```
+In the above example, 300 conformers are generated and optimized and the the 5 conformers with the lowest energy are used for the subsequent shape screening.  
+
+To generate reproducible conformers, a seed for the random number generator can be specified with the --seed argument:
+```bash
+python vsflow.py shape -i examples/sample2D.sdf -d examples/fda_prep.vsdb -o sample_sim -np 12 --seed 42
+```
+It is also possible to directly specify SMILES representations of the query molecules on the command line with the -smi/--smiles argument:
+```bash
+python vsflow.py shape -smi "CNCCC1=C(C2=CC=CC=C2)C=CN=C1" -d examples/fda_prep.vsdb -o sample_sim -np 12 --keep_confs 3
+```
+**Please make sure to put the SMILES in double quotes!**  
 
