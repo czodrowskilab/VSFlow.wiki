@@ -12,6 +12,8 @@ VSFlow contains a tool to screen compound databases based on shape similarity be
 
 In Step 1, 3D conformers for the 2D query molecules are generated and optimized with the MMFF94 forcefield. A user-specified number of low energy conformer(s) (by default only the lowest energy conformer) are returned for the next steps. In Step 2, all conformers of each query molecule are aligned to all conformers of each database molecule (MMFF94 force field parameters or Crippen atomic logP contributions). In Step 3, for every conformer pair the shape similarity is calculated (TanimotoDist, TverskyShape or ProtrudeDist) and the most similar conformer pair for every query/database molecule pair is selected. In Step 4, for the most similar conformer pair selected in Step 3 a 3D pharmacophore fingerprint is generated and in step 5 the fingerprint similarity is calculated. In Step 6, a "Combo" score is calculated as average of the shape similarity and pharmacophore similarity. This combo score is used to rank the database molecules in Step 7.  
 
+The main usage of the tool may be the screening of query molecules in a single, biologically active conformation - for example ligands from the PDB database – against a database containing compounds in multiple conformations.
+
 ### General Usage
 
 ```bash
@@ -22,4 +24,24 @@ To display the help with all available arguments:
 python vsflow.py shape -h
 ```
 #### Arguments
+
+
+### Detailed Usage
+
+In the following, to demonstrate the usage in more detail, all FDA-approved drugs from ZINC database (1615 compounds) were downloaded as SD file (provided in the examples folder). 20 Conformers were then generated for each compound with the preparedb functionality of VSFlow (see Page "Prepare Databases for more details), resulting in a total of 32300 conformers. The already prepared database (fda_prep.vsdb) is also provided in the examples folder. As query molecule, the ligand from PDB entry 2BML (XED.sdf in the examples folder) in its bioactive conformation is used. Now you can try a shape screening as follows:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim
+```
+It is sufficient to specify a prefix for the output file. The results are always written to an SD file and in case you provide multiple query molecules at the same time, a separate output file for each query molecule is always generated. In the above case, one file named XED_sim_1.sdf is generated containing the 10 most similar database compounds with the 3D coordinates of the preferred conformer. Additionally, an SD file containing the 3D coordinates of the query molecule is always generated (named XED_sim_1_query.sdf).  
+The above search takes a couple of minutes because it is only run on a single core. It is generally recommended to parallelize the shape search on multiple cores using the -np/--nproc argument to speed things up:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 6
+```
+VSFlow takes care you do not use more cores than available on your system. Python's built-in multiprocessing tools are used in the first place for parallelization. However, to further speed things up, it is additionally possible to use all available threads of your machine for the 3D alignment itself via the C++ code of RDKit. To do so, simply specify the --boost flag:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 6 --boost
+```
+
+
+
 
