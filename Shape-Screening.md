@@ -37,7 +37,7 @@ The above search takes a couple of minutes because it is only run on a single co
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 6
 ```
-VSFlow takes care you do not use more cores than available on your system. Python's built-in multiprocessing tools are used in the first place for parallelization. However, to further speed things up, it is additionally possible to use all available threads of your machine for the 3D alignment itself via the C++ code of RDKit. To do so, simply specify the --boost flag:
+VSFlow takes care you do not use more cores than available on your system. Python's built-in multiprocessing tools are used in the first place for parallelization. However, to further speed things up, it is additionally possible to use all available threads of your machine for the 3D alignment step via the C++ code of RDKit. To do so, simply specify the --boost flag:
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 6 --boost
 ```
@@ -93,6 +93,13 @@ In a comparable manner, the metric used to calculate the 3D pharmacophore finger
 
 Simply pass the respective shortcut to the --pharm_simi argument, for example:
 ```bash
-python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 -pharm_simi dice
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 --pharm_simi dice
 ```
-The pharmacophore fingerprint may be further customized
+The pharmacophore fingerprint may be further customized regarding the pharmacophore features to be used for its generation. By default, the pharmacophore definitions by Gobbi et al. are used. It is also possible to use some basic or minimal definitions from the RDKit instead with the --pharm_feats argument, e.g.:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 --pharm_feats basic
+```
+VSFlow offers the possibility to quickly visualize the shape screening results as PDF (--pdf flag) and/or PyMOL (--pymol) file:
+```bash
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_prep.vsdb -o XED_sim -np 12 --pdf --pymol
+```
