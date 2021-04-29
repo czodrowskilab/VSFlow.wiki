@@ -113,7 +113,7 @@ The query compounds can also be provided as 2D representations. VSFlow automatic
 ```bash
 python vsflow.py shape -i examples/sample2D.sdf -d examples/fda_prep.vsdb -o sample_sim -np 12 --nconfs 300 --keep_confs 5
 ```
-In the above example, 300 conformers are generated and optimized and the the 5 conformers with the lowest energy are used for the subsequent shape screening.  
+In the above example, 300 conformers are generated and optimized and the 5 conformers with the lowest energy are used for the subsequent shape screening.  
 
 To generate reproducible conformers, a seed for the random number generator can be specified with the --seed argument:
 ```bash
