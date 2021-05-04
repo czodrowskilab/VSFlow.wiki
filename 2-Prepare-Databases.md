@@ -14,7 +14,7 @@ python vsflow.py preparedb -h
 * -h, --help  
 show this help message and exit  
 
-Required:  
+**Required:**  
 * -i, --input  
 specify path of input file
   
@@ -23,9 +23,9 @@ specify path of input file
 * -d, --download  
 specify shortcut for database that should be downloaded [chembl or pdb]  
 
-Optional:
+**Optional:**
 * -o , --output  
-specify name (and path) of output file [default: prep_database]  
+specify name (and path) of output file without file extension [default: prep_database]  
 * -int , --integrate  
 specify shortcut for database; saves database to $HOME/VSFlow_Databases  
 * -intg, --int_global  
@@ -64,19 +64,34 @@ Specify delimiter of csv file, if not automatically recognized
 
 ### Detailed Usage
 
-In the following examples, all ligands found in the PDB database (with ideal geometries) were used as input file. You can download the original file here: http://ligand-expo.rcsb.org/dictionaries/Components-pub.sdf.gz.  
-
-With the following command, the input file is simply converted to a vsdb file, without performing any standardization or conformer generation:
+In the following examples, all ligands found in the PDB database (with ideal geometries) were used as input file. You can download the file directly within VSFlow as follows (you need a working internet connection): 
 ```bash
-python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs.vsdb 
+python vsflow.py preparedb -d pdb -o examples/pdb_ligs 
 ```
-It is generally recommended to convert frequently used compound libraries to vsdb files because loading speed is typically much faster compared to SD files. If you do not provide an output file name, the output is written to prep_database.vsdb by default. It is not necessary to provide the file extension for the output file. However, it is essential to provide the file extension for the input file since VSFlow recognizes the file format from its file extension.  
+With the above command, the file containing the pdb ligands is automatically downloaded and written to the output file named pdb_ligs.vsdb in the examples folder.  
+
+For a second try, you can specify the SD file with all approved FDA drugs in the examples folder as input:
+```bash
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_drugs 
+```
+In the above examples, the input is simply converted to a vsdb file, without performing any standardization or conformer/fingerprint generation. It is generally recommended to convert frequently used compound libraries to vsdb files because loading speed is typically much faster. If you do not provide an output file name, the output is written to prep_database.vsdb by default. It is not necessary to provide the file extension for the output file, the databases will always be saved as pickle file with the file extension .vsdb. However, it is essential to provide the file extension for the input file since VSFlow recognizes the file format from its file extension. Other supported input file formats are text files (.smi, .sma, .ich, .txt/.txt.gz, .csv/.csv.gz, .tsv/.tsv.gz), gzipped SD files (.sdf.gz) and excel files (.xlsx).   
 
 By specifying the -s/--standardize flag, all compounds in the database are additionally standardized:
 ```bash
-python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs_std.vsdb -s
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std -s
 ```
-Standardization includes: standardization according to molvs rules, disconnecting metals and salts, removing charges and generating the canonical tautomer. By default, a maximum of 100 tautomers are enumerated during the standardization process to prevent combinatorial explosion, this may be changed using the --max_tauts argument. Standardization is generally recommended and required to use some screening capabilities of VSFlow properly.  
+Standardization includes: standardization according to molvs [1] rules, disconnecting metals and salts, removing charges and generating the canonical tautomer. By default, a maximum of 100 tautomers are enumerated during the standardization process to prevent combinatorial explosion, this may be changed using the --max_tauts argument. Standardization is generally recommended and required to use some screening capabilities of VSFlow properly.  
+
+Since standardization (especially generation of the canonical tautomer) can be time-consuming for larger compound databases, parallelization is possible to speed things up via the -np/--nproc argument, e.g. buy running on 12 cores/threads:
+```bash
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std -s -np 12
+```
+Parallelization is done via Python's built-in multiprocessing module.  
+
+By specifying the -f/--fingerprint argument, the selected fingerprints are generated for all molecules and stored within the output database file:
+```bash
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std -s -f ecfp
+```
 
 By specifying the -c/--conformers flag, 3D conformers for all database compounds are additionally generated:
 ```bash
