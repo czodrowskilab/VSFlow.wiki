@@ -6,9 +6,11 @@ Second, you need to clone the VSFlow GitHub repository to your system or downloa
 
 **All following instructions assume working with a bash shell!**  
 
+Navigate into the repository folder.  
+
 Now, you can install the required dependencies with the provided environment.yml file within the repository folder as follows:
 ```bash
-conda env create --name vsflow --file=environment.yml
+conda env create --quiet --force --file environment.yml
 conda activate vsflow
 ```
 Alternatively, you can also create a new conda environment and install the dependencies manually:
@@ -18,7 +20,7 @@ conda activate vsflow
 conda install -c rdkit -c conda-forge -c viascience -c schrodinger rdkit xlrd xlsxwriter pdfrw fpdf pymol molvs matplotlib
 ```
 The Python dependencies are:  
-* Python >= 3.7
+* Python = 3.7
 * RDKit >= 2019.09.3
 * FPDF >= 1.7.2
 * PDFRW >= 0.4
@@ -26,6 +28,7 @@ The Python dependencies are:
 * Xlrd >= 1.2.0
 * PyMOL >= 2.3.4
 * Molvs >= 0.1.1
+* Matplotlib >= 3.3.4
 
 ### General Usage
 
