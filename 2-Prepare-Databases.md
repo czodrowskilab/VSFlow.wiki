@@ -92,46 +92,60 @@ By specifying the -f/--fingerprint argument, the selected fingerprints are gener
 ```bash
 python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_fps -s -f ecfp
 ```
+The following fingerprints are supported:  
 
-By specifying the -c/--conformers flag, 3D conformers for all database compounds are additionally generated:
+#### Fingerprints
+
+* fcfp: FCFP-like Morgan fingerprint from the RDKit (extended connectivity fingerprint with pharmacophore feature definitions, circular fingerprint)
+* ecfp: ECFP-like Morgan fingerprint from the RDKit (extended connectivity fingerprint, circular fingerprint)
+* rdkit: RDKit fingerprint (Daylight-like fingerprint, substructure fingerprint)
+* ap: Atom Pairs fingerprint from the RDKit
+* tt: Topological Torsion fingerprint from the RDKit
+* maccs: SMARTS-based implementation of the 166 public MACCS key from the RDKit
+
+Via the -r/--radius argument, the radius (default: 2) for circular fingerprints ecfp and fcfp can be changed. The -nb/--nbits argument changes the bit size of the fingerprint (default: 2048) and if --no_chiral argument, chirality is ignored, e.g.:
 ```bash
-python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs_std_confs.vsdb -s -c
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_fps -s -f ecfp -r 3 -nb 4096 --no_chiral
+```
+By specifying the -c/--conformers flag, 3D conformers for all database compounds are generated:
+```bash
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_confs -s -c
 ```
 You can optionally use the --seed argument to specify a seed for the random number generator for reproducibility purposes:
 ```bash
-python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs_std_confs.vsdb -s -c --seed 42
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_confs -s -c --seed 42
 ```
 **Caveat: 3D information of molecules read from an input SD file are overwritten when generating conformers!**  
 By default, 20 conformers per molecule are generated. This may be changed using the --nconfs argument. By specifying the --rms_thresh argument, only those conformers out of --nconfs which have an RMSD deviation (calculated on heavy atoms) greater than the specified value are retained, e.g.:
 ```bash
-python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs_std_confs.vsdb -s -c --nconfs 100 --rms_thresh 0.3
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_confs -s -c --nconfs 100 --rms_thresh 0.3
 ```
 With the above statement, all compounds are standardized, then 100 conformers per compound are generated and only those with an RMSD deviation greater than 0.3 are retained.  
 
 Since standardization and especially conformer generation for large databases can be time-consuming, it is reasonable to parallelize tasks using the -np/--nproc argument. Here you can specify the number of cores/threads of your system to be used for parallelization. VSFlow takes care you don't use more threads than available. The following will distribute the above calculations on 24 threads using Python's built-in multiprocessing capabilities:
 ```bash
-python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs_std_confs.vsdb -s -c --nconfs 100 --rms_thresh 0.3 -np 24
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_confs -s -c --nconfs 100 --rms_thresh 0.3 -np 24
 ```
 To further speed up calculations, the conformer generation itself can be further distributed to all available threads of the system via the C++ code of RDKit with the --boost flag:
 ```bash
-python vsflow.py preparedb -i Components-pub.sdf.gz -o pdf_ligs_std_confs.vsdb -s -c --nconfs 100 --rms_thresh 0.3 -np 24 --boost
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_confs -s -c --nconfs 100 --rms_thresh 0.3 -np 24 --boost
 ```
 This will distribute the calculations to 24 threads but will additionally use all other available threads to generate the conformers.  
 **Caveat: Make sure you do not run other important stuff when parallelizing to all available threads since this may slow down your machine!**  
 
 ### Integration of Databases
 
-Instead of specifying the -o/--output argument, it is also possible to "integrate" the database into VSFlow using the -int/--integrate and -intg/--int_global arguments. Do not provide a file extension in this case, just use a shortcut instead:
+Instead of specifying the -o/--output argument, it is also possible to "integrate" the database into VSFlow using the -int/--integrate and -intg/--int_global arguments. Do not provide a file extension, just specify a shortcut name:
 ```bash
-python vsflow.py preparedb -i Components-pub.sdf.gz -int pdb -s -c
+python vsflow.py preparedb -i examples/fda.sdf -int fda -s -c
 ```
-With the above command, the prepared database is saved as file pdb.vsdb to the folder "VSFlow_Databases" in the user's HOME directory. VSFlow  can now access the database from throughout the system, the user only needs to pass the shortcut name to the -d/--database argument, e.g. for a substructure search (see page Substructure Search for more information):
+With the above command, the prepared database is saved as file named fda.vsdb to the folder "VSFlow_Databases" in the user's HOME directory. VSFlow can now access the database from throughout the system, the user only needs to pass the shortcut name to the -d/--database argument, e.g. for a substructure search (see page Substructure Search for more information):
 ```bash
-python vsflow.py substructure -smi C1=CN=CC=C1 -d pdb -o pyr_sub.sdf
+python vsflow.py substructure -smi C1=CN=CC=C1 -d fda -o pyr_subs.sdf
 ```
-When the -intg/--int_globally argument is specified together with the -int/--integrate argument, the prepared database is saved to the folder "Databases" in the VSFlow repository folder instead of being saved in the user's HOME directory:
+When the -intg/--int_globally argument is specified instead, the prepared database is saved to the folder "Databases" in the VSFlow repository folder:
 
 ```bash
-python vsflow.py preparedb -i Components-pub.sdf.gz -int pdb -intg -s -c
+python vsflow.py preparedb -i examples/fda.sdf -intg fda -s -c
 ```
-This may be useful if VSFlow is run on a server with multiple users and some databases should be accessible for all users. In this case, it is reasonable to save the database to the repository folder.
+This may be useful if VSFlow is run on a server with multiple users and some databases should be accessible for all users. In this case, it may be reasonable to save the database to the repository folder. Both paths can be changed in the mode "managedb" (see Page "Manage Databases" for more information).
