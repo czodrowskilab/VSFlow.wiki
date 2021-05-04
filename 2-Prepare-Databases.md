@@ -90,7 +90,7 @@ Parallelization is done via Python's built-in multiprocessing module.
 
 By specifying the -f/--fingerprint argument, the selected fingerprints are generated for all molecules and stored within the output database file:
 ```bash
-python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std -s -f ecfp
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_fps -s -f ecfp
 ```
 
 By specifying the -c/--conformers flag, 3D conformers for all database compounds are additionally generated:
