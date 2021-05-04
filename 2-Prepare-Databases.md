@@ -1,6 +1,6 @@
 ### Databases
 
-VSFlow contains a tool to prepare compound libraries for virtual screening. It allows for standardization of the molecules as well as generation of multiple conformers. As input files, sdf/sdf.gz, csv and excel (containing molecules as SMILES or InChI) are supported. The output file is a "virtual screening database file" with the file extension .vsdb. The vsdb file is a pickle file containing all molecules in a special dictionary format ready to use with VSFlow.  
+VSFlow contains a tool to prepare compound libraries for virtual screening. It allows for standardization of the molecules, generation of fingerprints and generation of multiple conformers. As input files, sdf/sdf.gz, csv and excel (containing molecules as SMILES or InChI) and a bunch of different text files (.smi, sma, .ich, .tsv, .txt containing SMILES/InChI) are supported. The output file is a "virtual screening database" (.vsdb) file. The vsdb file is a pickle file containing all molecules in a special dictionary format ready to use with VSFlow.  
 
 ### General Usage
 ```bash
@@ -11,19 +11,56 @@ The following command will display the help with all available arguments:
 python vsflow.py preparedb -h
 ```
 #### Arguments:
-* -h, --help  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;          show this help message and exit  
-* -i, --input &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify path of input file [sdf, csv, xlsx] **(required)**  
-* -o , --output &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        specify name of output file [default: prep_database.vsdb]  
-* -int , --integrate &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   specify shortcut for database; saves database to $HOME/VSFlow_Databases  
-* -intg, --int_global &nbsp;&nbsp;&nbsp;  stores database in {path_to_script}/Databases instead of $HOME/VSFlow_Databases, can only be specified together with --integrate flag  
-* -s, --standardize&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     standardizes molecules, removes salts and associated charges  
-* -c, --conformers &nbsp;&nbsp;&nbsp;&nbsp;     generates multiple 3D conformers, required for mode shape  
-* -np , --nproc  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      specify number of processors to run application in multiprocessing mode  
-* --max_tauts   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         maximum number of tautomers to be enumerated during standardization process  
-* --nconfs   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;           maximal number of conformers generated  
-* --rms_thresh &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         if specified, only those conformations out of nconfs that are at least this different are retained (RMSD calculated on heavy atoms)  
-* --seed  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;              specify seed for random number generator, for reproducibility  
-* --boost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;              distributes conformer generation on all available threads of your cpu  
+* -h, --help  
+show this help message and exit  
+
+Required:  
+* -i, --input  
+specify path of input file
+  
+**OR**
+    
+* -d, --download  
+specify shortcut for database that should be downloaded [chembl or pdb]  
+
+Optional:
+* -o , --output  
+specify name (and path) of output file [default: prep_database]  
+* -int , --integrate  
+specify shortcut for database; saves database to $HOME/VSFlow_Databases  
+* -intg, --int_global  
+specify shortcut for database; stores prepared database within the repository folder
+* -s, --standardize  
+standardizes molecules, removes salts and associated charges  
+* -c, --conformers  
+generates multiple 3D conformers for database molecules  
+* -np , --nproc  
+specify number of processors to run application in multiprocessing mode  
+* -f, --fingerprint  
+f specified, the selected fingerprint is generated for database molecules [rdkit, ecfp, fcfp, ap, tt, maccs]  
+* -r, --radius  
+specify radius for circular fingerprints ecfp and fcfp [default: 2]  
+* -nb, --nbits  
+specify bit size of fingerprints [default: 2048]  
+* --no_chiral  
+if specified, chirality of molecules will not be considered for fingerprint generation  
+* --max_tauts  
+maximum number of tautomers to be enumerated during standardization process [default: 100]  
+* --nconfs  
+maximum number of conformers generated, [default: 20]   
+* --rms_thresh  
+if specified, only those conformations out of --nconfs that are at least this different are retained (RMSD calculated on heavy atoms)  
+* --seed  
+specify seed for random number generator, for reproducibility  
+* --boost  
+distributes conformer generation on all available threads of your cpu  
+* --header  
+Specify number of row in csv/xlsx file containing the column names, if not automatically recognized [e.g. 1 for first row]  
+* --mol_column  
+Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file, if not automatically recognized [e.g. 'SMILES' or '1' (for first column)]  
+* --delimiter  
+Specify delimiter of csv file, if not automatically recognized  
+
 
 ### Detailed Usage
 
