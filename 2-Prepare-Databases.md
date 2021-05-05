@@ -129,7 +129,7 @@ To further speed up calculations, the conformer generation itself can be further
 ```bash
 python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_confs -s -c -f ecfp -np 6 --boost
 ```
-This will distribute the calculations to 6 threads but will additionally use all other available threads to generate the conformers.  
+This will distribute the calculations to 6 threads but will additionally use all other available threads to generate the conformers. You may see how the run time differs for the above examples on your machine.  
 **Caveat: Make sure you do not run other important stuff when parallelizing to all available threads since this may slow down your machine!**  
 
 ## Integration of Databases
