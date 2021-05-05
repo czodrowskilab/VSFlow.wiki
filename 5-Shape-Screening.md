@@ -1,4 +1,4 @@
-### Shape-based Screening
+## Shape-based Screening
 
 VSFlow contains a tool to screen compound databases based on shape similarity between query molecules and database molecules. For that, the database must contain molecules with 3D information, typically several conformers per molecule. The query molecules can be either 2D or 3D. If the queries are 2D, VSFlow generates one (or more, if desired) energy-minimized 3D conformer(s) for each query molecule. Conformers for the database molecules can be generated with the "preparedb" functionality of VSFlow, if necessary (see Page "Prepare Databases"). The shape screening is done by combining several functionalities implemented in the RDKit. The single steps are outlined in the following:
 
@@ -14,7 +14,7 @@ In Step 1, 3D conformers for the 2D query molecules are generated and optimized 
 
 The main usage of the tool may be the screening of query molecules in a single, biologically active conformation – for example ligands from the PDB database – against a database containing compounds in multiple conformations.
 
-### General Usage
+## General Usage
 
 ```bash
 python vsflow.py shape {arguments}
@@ -23,10 +23,62 @@ To display the help with all available arguments:
 ```bash
 python vsflow.py shape -h
 ```
-#### Arguments
+### Arguments
+* -h, --help            
+show this help message and exit  
 
+**Required:**  
 
-### Detailed Usage
+* -i , --input          
+specify path/name of input file  
+**OR**
+* -smi , --smiles       
+specify SMILES string on command line in double quotes  
+* -d , --database       
+specify path of the database file [.sdf/.sdf.gz or .vsdb] or specify the shortcut for an integrated database  
+
+**Optional:**  
+
+* -o , --output         
+specify name of output file [default: shape.sdf]
+* -np , --nproc         
+Specify the number of processors to run the application in multiprocessing mode
+* -t , --top_hits       
+Maximum number of molecules with highest score to keep [default: 10]
+* -a , --align_method   
+select method for molecular alignment [mmff, crippen], [default: mmff]
+* -s , --score          
+select score to be used to rank the results
+* -c , --cutoff         
+if specified, only molecules with score above cutoff value are written to the output files(s)
+* --seed                
+specify seed for random number generator, for reproducibility
+* --keep_confs          
+if queries are 2D: number of conformations per query molecule to keep after energy minimization [default: 1]
+* --nconfs              
+if queries are 2D: maximum number of query conformations to be enumerated [default: 100]
+* --boost               
+distributes query conformer generation and 3D alignment on all available cores/threads of your system
+* --pharm_feats         
+select pharmacophore feature definitions to be used for calculation of 3D pharmacophore fps [gobbi, basic, minimal], [default: gobbi]
+* --shape_simi          
+specify measure to be used to compare shape similarity [tan, protr, tver], [default: tver]
+* --fp_simi             
+specify measure to be used to calculate similarity from 3D pharmacophore fps[tan, dice, cos, sok, russ, kulc, mcco, tver], [default: tan]
+* --tver_alpha          
+specify alpha parameter (weighs database molecule) for Tversky similarity [default: 0.5]
+* --tver_beta           
+specify beta parameter (weighs query molecule) for Tversky similarity [default: 0.5]
+* --pdf                 
+generate a pdf file for the results with 2D structures and annotations
+* --pymol               
+generate PyMOL file with 3D conformations for results
+* --mol_column          
+specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file, if not automatically recognized
+* --delimiter           
+specify delimiter of csv file if not automatically recognized
+
+## Detailed Usage
 
 In the following, to demonstrate the usage in more detail, all FDA-approved drugs from ZINC database (1615 compounds) were downloaded as SD file (provided in the examples folder). 20 Conformers were then generated for each compound with the preparedb functionality of VSFlow (see Page "Prepare Databases for more details), resulting in a total of 32300 conformers. The already prepared database (fda_prep.vsdb) is also provided in the examples folder. As query molecule, the ligand from PDB entry 2BML (XED.sdf in the examples folder) in its bioactive conformation is used. Now you can try a shape screening as follows:
 ```bash
