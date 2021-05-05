@@ -141,7 +141,7 @@ python vsflow.py substructure -i fragments.csv -d examples/pdb_ligs.vsdb -o frag
 ```
 The above command performs the substructure search using 12 cores/threads of your system. Parallelization is done with Python's built-in multiprocessing capabilities.
 
-### Usage of -m/--mode argument
+## Usage of -m/--mode argument
 
 The substructure search can be performed using different modes (std, all_tauts, can_taut, no_std) which can be specified with the -m/--mode argument. By default, the mode "std" is selected. To properly use the different modes, the database should be standardized with the "preparedb" functionality of VSFlow (see Page 'Prepare Databases'). Here is an overview what the respective modes does:
 
