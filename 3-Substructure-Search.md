@@ -1,6 +1,6 @@
 ### Substructure Search
 
-VSFlow can perform a substructure search in compound libraries (databases). The database file must be in format sdf, sdf.gz or vsdb. The query molecules/patterns must be in format sdf, xlsx or csv or can be specified as SMILES or SMARTS on the command-line. The implementation of the substructure search is based on the "GetSubstructMatches" functionality available for RDKit Mol objects.
+VSFlow can perform a substructure search in compound libraries (databases). The database file have the format .sdf, .sdf.gz or vsdb (see Page "Prepare Databases" how to generate a .vsdb file). The query molecules/patterns can be provided in multiple formats (.sdf, .xlsx, .csv , .tsv, .smi, .sma, .ich) or can be directly specified as SMILES or SMARTS on the command-line. The implementation of the substructure search is based on the "GetSubstructMatches" functionality available for RDKit Mol objects.
 
 ### General Usage
 
