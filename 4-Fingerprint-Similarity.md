@@ -123,7 +123,7 @@ python vsflow.py fpsim -i examples/sample.sdf -d examples/pdb_ligs.vsdb -o sampl
 ```
 Instead of SD files, the query molecules may be also read from csv or excel files (containing the molecule as SMILES or InChI representations). VSFlow will try to recognize the separator (for csv files) as well as the column containing the SMILES/InChI automatically. However, if things go wrong, it is possible to specify all necessary parameters separately:
 ```bash
-python vsflow.py fpsim -i examples/sample.csv -d examples/pdb_ligs.vsdb --delimiter "," --mol_column smiles
+python vsflow.py fpsim -i examples/sample.csv -d examples/pdb_ligs.vsdb --delimiter ";" --mol_column smiles
 ```
 SMILES (-smi/--smiles) can also be specified directly on the command-line, e.g.:
 ```bash
