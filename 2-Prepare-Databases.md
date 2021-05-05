@@ -1,8 +1,8 @@
-### Databases
+## Databases
 
 VSFlow contains a tool to prepare compound libraries for virtual screening. It allows for standardization of the molecules, generation of fingerprints and generation of multiple conformers. As input files, sdf/sdf.gz, csv and excel (containing molecules as SMILES or InChI) and a bunch of different text files (.smi, sma, .ich, .tsv, .txt containing SMILES/InChI) are supported. The output file is a "virtual screening database" (.vsdb) file. The vsdb file is a pickle file containing all molecules in a special dictionary format ready to use with VSFlow.  
 
-### General Usage
+## General Usage
 ```bash
 python vsflow.py preparedb {arguments}
 ```
@@ -10,10 +10,7 @@ The following command will display the help with all available arguments:
 ```bash
 python vsflow.py preparedb -h
 ```
-#### Arguments:
-* -h, --help  
-show this help message and exit  
-
+### Arguments:
 **Required:**  
 * -i, --input  
 specify path of input file
@@ -60,9 +57,11 @@ Specify number of row in csv/xlsx file containing the column names, if not autom
 Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file, if not automatically recognized [e.g. 'SMILES' or '1' (for first column)]  
 * --delimiter  
 Specify delimiter of csv file, if not automatically recognized  
+* -h, --help  
+show this help message and exit  
 
 
-### Detailed Usage
+## Detailed Usage
 
 In the following examples, all ligands found in the PDB database (with ideal geometries) were used as input file. You can download the file directly within VSFlow as follows (you need a working internet connection): 
 ```bash
@@ -133,7 +132,7 @@ python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_confs -s -c -
 This will distribute the calculations to 24 threads but will additionally use all other available threads to generate the conformers.  
 **Caveat: Make sure you do not run other important stuff when parallelizing to all available threads since this may slow down your machine!**  
 
-### Integration of Databases
+## Integration of Databases
 
 Instead of specifying the -o/--output argument, it is also possible to "integrate" the database into VSFlow using the -int/--integrate and -intg/--int_global arguments. Do not provide a file extension, just specify a shortcut name:
 ```bash
