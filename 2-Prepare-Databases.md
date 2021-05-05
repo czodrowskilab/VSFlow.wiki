@@ -143,7 +143,7 @@ With the above command, the prepared database is saved as file named fda.vsdb to
 ```bash
 python vsflow.py substructure -smi C1=CN=CC=C1 -d fda -o pyr_subs.sdf
 ```
-When the -intg/--int_globally argument is specified instead, the prepared database is saved to the folder "Databases" in the VSFlow repository folder:
+When the -intg/--int_global argument is specified instead, the prepared database is saved to the folder "Databases" in the VSFlow repository folder:
 
 ```bash
 python vsflow.py preparedb -i examples/fda.sdf -intg fda -s -c
