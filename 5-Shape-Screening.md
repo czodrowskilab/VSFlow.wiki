@@ -103,7 +103,7 @@ python vsflow.py shape -i examples/XED.sdf -d examples/fda_confs.vsdb -o XED_sim
 ```
 VSFlow takes care you do not use more cores than available on your system. Python's built-in multiprocessing tools are used in the first place for parallelization. However, to further speed things up, it is additionally possible to use all available threads of your machine for the 3D alignment step via the C++ code of RDKit. To do so, simply specify the --boost flag:
 ```bash
-python vsflow.py shape -i examples/XED.sdf -d examples/fda_confs.vsdb -np 6 --boost
+python vsflow.py shape -i examples/XED.sdf -d examples/fda_confs.vsdb -o XED_sim -np 6 --boost
 ```
 **Caveat: Please make sure you do not run other important stuff at the same time because your machine may slow down!**
 Parallelizing only the alignment step via RDKit's C++ code is also possible when using only one core:
