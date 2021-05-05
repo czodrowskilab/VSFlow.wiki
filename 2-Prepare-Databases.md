@@ -69,7 +69,7 @@ python vsflow.py preparedb -d pdb -o examples/pdb_ligs
 ```
 With the above command, the file containing the pdb ligands is automatically downloaded and written to the output file named pdb_ligs.vsdb in the examples folder. You can perform perform all operations described in the following using this file as input. 
 
-However, to quickly demonstrate the usage, you can specify the SD file containing all approved FDA drugs (approx. 1600 compounds) in the examples folder as input:
+However, to quickly demonstrate the usage, you can specify the SD file containing all approved FDA drugs (approx. 1600 compounds, downloaded from public Zinc database: https://zinc.docking.org/substances/subsets/fda/) in the examples folder as input:
 ```bash
 python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_drugs 
 ```
