@@ -56,9 +56,9 @@ show this help message and exit
 
 ## Detailed Usage
 
-In the following examples, the database file prepared in the Section 'Prepare Databases' (pdf_ligs_std.vsdb) which can be found in the Databases folder and the original SD file which can be downloaded from the pdb web page (http://ligand-expo.rcsb.org/dictionaries/Components-pub.sdf.gz) are used. The sample query file can be found in the folder examples.
+In the following examples, the database file prepared in the Section 'Prepare Databases' (pdf_ligs_std.vsdb) which is provided in the Database folder and the original SD file which can be downloaded from the pdb web page (http://ligand-expo.rcsb.org/dictionaries/Components-pub.sdf.gz) are used. The sample query file can be found in the folder examples.
 
-To perform a basic substructure search specify and input file containing the query molecules and a database file:
+To perform a basic substructure search, specify an input file containing the query molecules and a database file:
 ```bash
 python vsflow.py substructure -i {sdf, xlsx, csv, smi, sma, ich} -d {sdf, sdf.gz, vsdb}
 ```
