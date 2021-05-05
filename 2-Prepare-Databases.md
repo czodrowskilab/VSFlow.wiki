@@ -119,11 +119,11 @@ By default, 20 conformers per molecule are generated. This may be changed using 
 ```bash
 python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std_confs -c --nconfs 10 --rms_thresh 0.3
 ```
-With the above statement, all compounds are standardized, then 10 conformers per compound are generated and only those with an RMSD deviation greater than 0.3 are retained.  
+With the above statement, all compounds are standardized, then 10 conformers per compound are generated and only those with an RMSD deviation greater than 0.3 are retained. The --rmsd_thresh flag is useful to keep only those conformers with significant differences.
 
-Since standardization and especially conformer generation can be time-consuming, it is reasonable to parallelize tasks using the -np/--nproc argument. Here you can specify the number of cores/threads of your system to be used for parallelization. VSFlow takes care you don't specify more threads than available. With the following command, molecules are standardized, 100 conformers are generated and fingerprints are calculated using 6 cores/threads:
+Since standardization and especially conformer generation can be time-consuming, it is reasonable to parallelize tasks using the -np/--nproc argument. Here you can specify the number of cores/threads of your system to be used for parallelization. VSFlow takes care you don't specify more threads than available. With the following command, molecules are standardized, 30 conformers are generated and fingerprints are calculated using 6 cores/threads:
 ```bash
-python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_s_confs_fps -s -c -f ecfp --nconfs 100 -np 6
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_s_confs_fps -s -c -f ecfp --nconfs 30 -np 6
 ```
 To further speed up calculations, the conformer generation itself can be further distributed to all available threads of the system via the C++ code of RDKit with the --boost flag:
 ```bash
