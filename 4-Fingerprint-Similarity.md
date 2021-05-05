@@ -109,7 +109,7 @@ It is also possible to provide a cutoff value (-c/--cutoff) for the respective s
 ```bash
 python vsflow.py fpsim -i examples/sample.sdf -d examples/fda_std.vsdb -o sample_fda_sim.sdf -s dice -c 0.6
 ```
-In the above case, only database molecules with a Dice similarity greater than 0.6 are written to the output file, if any.  
+In the above case, only database molecules with a Dice similarity greater than 0.6 are written to the output file, if any (there should be no, set cutoff to 0.5 to get some results).  
 
 When using the non-symmetrical Tversky similarity, the Tversky alpha parameter (--tver_alpha, weighs the query molecule, default is 0.5) and the Tversky beta parameter (--tver_beta, weighs the database molecule, default is 0.5) can additionally be adjusted:
 
