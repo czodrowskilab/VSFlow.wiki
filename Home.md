@@ -1,4 +1,4 @@
-# Welcome to the VSFlow wiki!
+# Welcome to the VSFlow Wiki!
 
 On the following pages, the installation and usage of VSFlow is described in detail !  
 
