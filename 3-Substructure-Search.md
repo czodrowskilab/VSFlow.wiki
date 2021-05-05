@@ -91,7 +91,7 @@ python vsflow.py substructure -smi "FC1=CC=CC=C1" -smi "C1=CN=CC=C1" -d examples
 ```
 If the query molecules are provided as xlsx or csv file, VSFlow tries to automatically detect the molecule column (containing SMILES or InChI) as well as the separator (for csv files). In case it does not work at some point, an error message is displayed asking you to specify the parameters manually. You can do so via the --mol_column and --delimiter argument:
 ```bash
-python vsflow.py substructure -i fragments.csv -d examples/pdb_ligs.vsdb --mol_column smiles --delimiter ","
+python vsflow.py substructure -I examples/fragments.csv -d examples/pdb_ligs.vsdb --mol_column smiles --delimiter ","
 ```
 When providing multiple query molecules at the same time, it may be useful to generate a dedicated output file for every query molecule with the -mf/--multfile flag:
 ```bash
@@ -101,7 +101,7 @@ In the above case, three excel files (1-3) containing the results for the respec
 
 VSFlow also offers the possibility to directly filter the screening results by some physicochemical properties with the --filter argument, e.g.:
 ```bash
-python vsflow.py substructure -i fragments.csv -d examples/pdb_ligs.vsdb -o frags_subs_filt.sdf --filter mw_300
+python vsflow.py substructure -I examples/fragments.csv -d examples/pdb_ligs.vsdb -o frags_subs_filt.sdf --filter mw_300
 ```
 With the above command, only those substructure results with a maximum molecular weight of 300 Da are written to the output file. In the following table, the supported properties and their shortcuts are summarized:
 
@@ -153,7 +153,7 @@ The substructure search can be performed using different modes (std, all_tauts, 
 The different modes are useful to overcome issues arising from different molecule representations between query and database molecules. For example, the mode "can_taut" using the canonical tautomer may be useful to properly identify identical compounds despite being represented in different tautomeric states. To do so, run the substructure search in mode "can_taut" and return only full matches (see also above):
 
 ```bash
-python vsflow.py substructure -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o fragments_filt.sdf -fm -m can_taut
+python vsflow.py substructure -i sample.csv -d examples/pdb_ligs.vsdb -o sample_full.sdf -fm -m can_taut
 ```
 When using the mode "all_taut", all possible tautomers (up to 100 by default, may be changed with -nt/--ntauts argument) of the query molecules are used for the substructure search. This may also help to identify matching compounds particularly if the database is not standardized.
 
