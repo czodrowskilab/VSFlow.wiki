@@ -1,8 +1,8 @@
-### Substructure Search
+## Substructure Search
 
 VSFlow can perform a substructure search in compound libraries (databases). The database file have the format .sdf, .sdf.gz or vsdb (see Page "Prepare Databases" how to generate a .vsdb file). The query molecules/patterns can be provided in multiple formats (.sdf, .xlsx, .csv , .tsv, .smi, .sma, .ich) or can be directly specified as SMILES or SMARTS on the command-line. The implementation of the substructure search is based on the "GetSubstructMatches" functionality available for RDKit Mol objects.
 
-### General Usage
+## General Usage
 
 ```bash
 python vsflow.py substructure {arguments}
@@ -11,27 +11,50 @@ To display the help with all available arguments:
 ```bash
 python vsflow.py substructure -h
 ```
-#### Arguments
-* -h, --help   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     show this help message and exit
-* -i , --input   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   specify path of input file [sdf, csv, xlsx]
-* -smi , --smiles  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; specify SMILES string on command line in double quotes
-* -sma , --smarts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   specify SMARTS string on command line in double quotes
-* -d , --database &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  specify path of the database file [sdf or vsdb] or specify the shortcut for an integrated database
-* -o , --output  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   specify name of output file [default: substructure.sdf]
-* -m , --mode   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    choose a mode for substructure search [std, all_tauts, can_taut, no_std]
-* -np , --nproc  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   Specify the number of processors used when the application is run in multiprocessing mode.
-* -fm, --fullmatch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  when specified, only full matches are returned
-* -p, --properties&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  if specified, calculated molecular properties are written to the output files
-* -nt , --ntauts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    maximum number of query tautomers to be enumerated in mode all_tauts [default: 100]
-* -mf, --multfile&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   generate separate output files for every query molecule
-* --filter    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      specify property to filter screening results
-* --mol_column&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file if not automatically recognized
-* --delimiter  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     Specify delimiter of csv file if not automatically recognized
-* --header   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       Specify number of row in csv/xlsx file to be used as column names [default: 1, e.g. first row]
-* --pdf   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;          generate a pdf file for all results
-* --combine  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       if specified, multiple arguments provided via -smi or -sma are combined to one query
+### Arguments
+**Required**:
+* -i , --input  
+specify path of input file for query molecules  
+**OR**
+* -smi , --smiles  
+specify SMILES string on command line in double quotes  
+**OR**
+* -sma , --smarts  
+specify SMARTS string on command line in double quotes  
 
-### Detailed Usage
+* -d , --database  
+specify path/name of the database file [sdf, sdf.gz or vsdb] or specify the shortcut for an integrated database (not required if a default database is set, see Page "Manage Databases" for more information)    
+
+**Optional**:  
+
+* -o , --output  
+specify name/path of output file, supported formats are .sdf, .xlsx, .csv [default: substructure.sdf]
+* -m , --mode. 
+choose a mode for substructure search [std, all_tauts, can_taut, no_std]
+* -np , --nproc  
+specify the number of processors to be used to run the application in multiprocessing mode
+* -fm, --fullmatch  
+if specified, only full matches are returned
+* -p, --properties  
+if specified, calculated molecular properties (e.g. MW, TPSA etc.) are written to the output files
+* -nt , --ntauts  
+maximum number of query tautomers to be enumerated when mode (-m/--mode) all_tauts is used [default: 100]  
+* -mf, --multfile  
+if specified, a separate output file for every query molecule is generated  
+* --filter  
+specify molecular property to filter screening results, see documentation
+* --mol_column  
+specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file, if not automatically recognized
+* --delimiter  
+specify delimiter of csv file, if not automatically recognized
+* --pdf  
+generate a pdf file in addition to the output file(s) with visualization of the 2D structures and substructure highlighting
+* --combine  
+if specified, multiple arguments provided via -smi/--smiles or -sma/--smarts are combined to one query  
+* -h, --help  
+show this help message and exit
+
+## Detailed Usage
 
 In the following examples, the database file prepared in the Section 'Prepare Databases' (pdf_ligs_std.vsdb) which can be found in the Databases folder and the original SD file which can be downloaded from the pdb web page (http://ligand-expo.rcsb.org/dictionaries/Components-pub.sdf.gz) are used. The sample query file can be found in the folder examples.
 
