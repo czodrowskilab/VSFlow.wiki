@@ -83,7 +83,7 @@ To perform a basic shape screening, simply specify an input file for the query m
 ```bash
 python vsflow.py shape -i {.sdf, .xlsx, .csv, .smi, .txt, .ich} -d {.sdf, .sdf.gz, .vsdb}
 ```
-The example file containing all approved drugs downloaded from ZINC database in the examples folder (fda.sdf) contains 3D information for all molecules. It may be used as database file. As query, the ligand from PDB entry 2BML (XED.sdf in the examples folder) in its bioactive conformation could be used:
+The example file containing all approved drugs downloaded from ZINC database in the examples folder (fda.sdf) contains 3D information for most of the molecules (but not for all). It may be used as the database file, VSFlow will skip the 2D structures in the file. As query, the ligand from PDB entry 2BML (XED.sdf in the examples folder) in its bioactive conformation could be used:
 ```bash
 python vsflow.py shape -i examples/XED.sdf -d examples/fda.sdf -o XED_shapesim
 ```
