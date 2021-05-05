@@ -211,6 +211,6 @@ The similarity search can be performed using different modes (std, all_tauts, ca
 The different modes are useful to overcome issues arising from different molecule representations between query and database molecules. For example, the mode "can_taut" using the canonical tautomer may be useful to properly identify identical compounds despite being represented in different tautomeric states:
 
 ```bash
-python vsflow.py fpsim -i fragments.csv -d Databases/pdb_ligs_std.vsdb -o frags_canon.sdf -m can_taut
+python vsflow.py fpsim -i sample.sdf -d examples/pdb_ligs.vsdb -o sample_canon.sdf -m can_taut
 ```
-When using the mode "all_taut", all possible tautomers (up to 100 by default, may be changed with -nt/--ntauts argument) of the query molecules are used for the similarity search. This may help to identify similar compounds particularly if the database is not standardized.
+When using the mode "all_tauts", all possible tautomers (up to 100 by default, may be changed with -nt/--ntauts argument) of the query molecules are used for the similarity search. This may help to identify similar compounds particularly if the database is not standardized.
