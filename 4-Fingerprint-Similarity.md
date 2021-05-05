@@ -152,9 +152,13 @@ Please make sure to always separate the shortcut and the value with an underscor
 ```bash
 python vsflow.py fpsim -i examples/sample.sdf -d examples/pdb_ligs.vsdb -s dice -c 0.5 --filter logp_2
 ```
+You can quickly check if the filter worked by writing all calculated properties from the table to the output files (-p/--properties flag, see table above), in this case an excel file for convenience:
+```bash
+python vsflow.py fpsim -i examples/sample.sdf -d examples/pdb_ligs.vsdb -o sample_subs_filt.xlsx -s dice -c 0.5 -p --filter logp_2
+```
 It is also possible to specify multiple properties at the same time, e.g.:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/fda.sdf --filter logp_2 --filter mw_400
+python vsflow.py fpsim -i examples/sample.sdf -d examples/fda.sdf -o sample_subs_filt.xlsx --filter logp_2 --filter mw_400
 ```
 By default, the chirality of molecules is considered when generating fcfp, ecfp, atom pairs and topological fingerprints, e.g. two enantiomers  will have different fingerprints. This can be changed with the --no_chiral flag:
 ```bash
