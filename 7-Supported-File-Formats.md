@@ -31,3 +31,5 @@ The following files are supported using the -d/--database argument:
 * .sdf
 * .csv (not in mode shape)
 * .xlsx (not in mode shape)
+* .pdf
+* .pse (only in mode shape)
