@@ -91,7 +91,7 @@ python vsflow.py substructure -smi "FC1=CC=CC=C1" -smi "C1=CN=CC=C1" -d examples
 ```
 If the query molecules are provided as xlsx or csv file, VSFlow tries to automatically detect the molecule column (containing SMILES or InChI) as well as the separator (for csv files). In case it does not work at some point, an error message is displayed asking you to specify the parameters manually. You can do so via the --mol_column and --delimiter argument:
 ```bash
-python vsflow.py substructure -I examples/fragments.csv -d examples/pdb_ligs.vsdb --mol_column smiles --delimiter ","
+python vsflow.py substructure -i examples/fragments.csv -d examples/pdb_ligs.vsdb --mol_column smiles --delimiter ","
 ```
 When providing multiple query molecules at the same time, it may be useful to generate a dedicated output file for every query molecule with the -mf/--multfile flag:
 ```bash
@@ -101,7 +101,7 @@ In the above case, three excel files (1-3) containing the results for the respec
 
 VSFlow also offers the possibility to directly filter the screening results by some physicochemical properties with the --filter argument, e.g.:
 ```bash
-python vsflow.py substructure -I examples/fragments.csv -d examples/pdb_ligs.vsdb -o frags_subs_filt.sdf --filter mw_300
+python vsflow.py substructure -i examples/fragments.csv -d examples/pdb_ligs.vsdb -o frags_subs_filt.sdf --filter mw_300
 ```
 With the above command, only those substructure results with a maximum molecular weight of 300 Da are written to the output file. In the following table, the supported properties and their shortcuts are summarized:
 
@@ -119,31 +119,31 @@ With the above command, only those substructure results with a maximum molecular
 
 Make sure to separate the shortcut for the property and the value with an underscore (see examples in the table). Please note that the specified values are always considered as upper limit, e.g. nhac_5 means that only compounds with a maximum of 5 hydrogen acceptors are considered. It is also possible to combine multiple properties, e.g.:
 ```bash
-python vsflow.py substructure -i fragments.sdf -d examples/fda_std.vsdb -o frags_fda_filt.sdf --filter mw_400 --filter logp_3
+python vsflow.py substructure -i examples/fragments.sdf -d examples/fda_std.vsdb -o frags_fda_filt.sdf --filter mw_400 --filter logp_3
 ```
 With the above statement, only those database compounds containing the respective substructure and possessing a maximum molecular weight of 400 Da and a maximum clogP of 3 are written to the output file.  
 
 It is also possible to return only full matches, e.g. only compounds fully similar to the queries if any (in fact it is no longer a substructure search then, but perhaps useful sometimes), by specifying the -fm/--fullmatch flag:
 ```bash
-python vsflow.py substructure -i fragments.sdf -d examples/pdb_ligs.vsdb -o frags_pdb_full.sdf -fm
+python vsflow.py substructure -i examples/fragments.sdf -d examples/pdb_ligs.vsdb -o frags_pdb_full.sdf -fm
 ```
 In addition to the sdf/xlsx/csv output files, VSFlow can also generate a PDF file for the substructure results with 2D depiction of the molecule structure, highlighting of the substructure and annotation of molecular properties. Simply specify the --pdf flag:
 ```bash
-python vsflow.py substructure -i fragments.sdf -d examples/fda_std.vsdb -o frags_subs_fda.sdf --pdf
+python vsflow.py substructure -i examples/fragments.sdf -d examples/fda_std.vsdb -o frags_subs_fda.sdf --pdf
 ```
 If the -p/--properties is specified, all properties listed in the above table are additionally written to all output files:
 ```bash
-python vsflow.py substructure -i fragments.sdf -d -d examples/fda_std.vsdb -o frags_subs_fda.sdf --pdf -p
+python vsflow.py substructure -i examples/fragments.sdf -d examples/fda_std.vsdb -o frags_subs_fda.sdf --pdf -p
 ```
 For larger databases and numerous query molecules, it might be useful to parallelize the substructure search with the -np/--nproc argument on multiple cores/threads. VSFlow makes sure you do not use more threads than available:
 ```bash
-python vsflow.py substructure -i fragments.csv -d examples/pdb_ligs.vsdb -o frags_subs_2.sdf -np 12
+python vsflow.py substructure -i examples/fragments.csv -d examples/pdb_ligs.vsdb -o frags_subs_2.sdf -np 12
 ```
 The above command performs the substructure search using 12 cores/threads of your system. Parallelization is done with Python's built-in multiprocessing capabilities.
 
 ## Usage of -m/--mode argument
 
-The substructure search can be performed using different modes (std, all_tauts, can_taut, no_std) which can be specified with the -m/--mode argument. By default, the mode "std" is selected. To properly use the different modes, the database should be standardized with the "preparedb" functionality of VSFlow (see Page 'Prepare Databases'). Here is an overview what the respective modes does:
+The substructure search can be performed using different modes (std, all_tauts, can_taut, no_std) which can be specified with the -m/--mode argument. By default, the mode "std" is selected. To properly use the different modes, the database should be standardized with the "preparedb" functionality of VSFlow (see Page 'Prepare Databases'). Here is an overview what the respective mode does:
 
 * std: standardizes (molvs standardization, removing of salt and neutralizing charges) the query molecules, uses standardized database molecules for substructure search (if database is standardized) 
 * all_tauts: standardizes the query molecules and generates a maximum of n tautomers (default: n=100, can be changed with -nt/--ntauts argument) for all query molecules, performs substructure search with all query tautomers on standardized database molecules (if database is standardized)
