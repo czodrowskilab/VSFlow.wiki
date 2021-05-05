@@ -5,7 +5,7 @@
 The following files are supported using the -i/--input argument:  
 
 * .sdf
-* .sd.gz
+* .sdf.gz
 * .csv (containing SMILES or InChI)
 * .csv.gz
 * .tsv (containing SMILES or InChI)
