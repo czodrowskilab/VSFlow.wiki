@@ -1,8 +1,8 @@
-### Fingerprint Similarity Search
+## Fingerprint Similarity Search
 
-VSFlow includes a tool to search for similar compounds in large databases via fingerprint-based molecular similarity. It contains all fingerprints currently implemented in the RDKit (Morgan, RDKit, Topological Torsion, and Atom Pairs fingerprint and MACCS keys) and different similarity measures (Tanimoto, Tversky, Cosine, Dice, Sokal, Russel, Kulczynski and McConnaughey similarity). It is possible to search for the n-nearest similar compounds as well as to provide a cutoff value for the similarity.
+VSFlow includes a tool to search for similar compounds in large databases via fingerprint-based molecular similarity. It contains all fingerprints currently implemented in the RDKit (Morgan, RDKit, Topological Torsion and Atom Pairs fingerprint and MACCS keys) and different similarity measures (Tanimoto, Tversky, Cosine, Dice, Sokal, Russel, Kulczynski and McConnaughey similarity). It is possible to search for the n-nearest similar compounds as well as to provide a cutoff value for the similarity.
 
-### General Usage
+## General Usage
 
 ```bash
 python vsflow.py fpsim {arguments}
@@ -11,33 +11,63 @@ To display the help with all available arguments:
 ```bash
 python vsflow.py fpsim -h
 ```
-#### Arguments
-* -h, --help  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         show this help message and exit  
-* -i , --input  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify path of input file [sdf, csv, xlsx]  
-* -smi , --smiles  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    specify SMILES string on command line in double quotes  
-* -sma , --smarts   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  specify SMARTS string on command line in double quotes  
-* -d , --database  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    specify path of the database file [sdf or vsdb] or specify the shortcut for an integrated database  
-* -o , --output  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      specify name of output file [default: fingerprint.sdf]  
-* -m , --mode   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       choose a mode for similarity search [std, all_tauts, can_taut, no_std]  
-* -np , --nproc  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      Specify the number of processors used when the application is run in multiprocessing mode  
-* -f , --fingerprint&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   specify fingerprint to be used [rdkit, ecfp, fcfp, ap, tt, maccs], [default: fcfp]  
-* -r , --radius   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify radius of circular fingerprints ecfp and fcfp [default: 3]  
-* -nb , --nbits   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify bit size of fingerprints [default: 4096]  
-* -s , --similarity  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  specify fingerprint similarity metric to be used [tan, dice, cos, sok, russ, kulc, mcco, tver], [default: tan]  
-* -t , --top_hits  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    Maximum number of molecules with highest similarity to keep [default: 10]  
-* -c , --cutoff   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     specify cutoff value for similarity coefficient  
-* -nt , --ntauts   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    maximum number of query tautomers to be enumerated in mode all_tauts [default: 100]  
-* -mf, --multfile  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    generate separate output files for every query molecule
-* -p, --properties &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    if specified, calculated molecular properties are written to the output files  
-* --filter    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         specify property to filter screening results  
-* --mol_column   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      Specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file if not automatically recognized  
-* --delimiter   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       Specify delimiter of csv file if not automatically recognized  
-* --header     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        Specify number of row in csv/xlsx file to be used as column names [default: 1, e.g. first row]  
-* --pdf        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        generate a pdf file for all results  
-* --simmap    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;         generates similarity maps for supported fingerprints in pdf file  
-* --no_chiral  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        specify if chirality should not be considered  
-* --tver_alpha  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify alpha parameter (weighs database molecule) for Tversky similarity [default: 0.5]  
-* --tver_beta   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       specify beta parameter (weighs query molecule) for Tversky similarity [default: 0.5]  
+### Arguments
+* -h, --help  
+show this help message and exit  
+
+**Required:**
+* -i, --input  
+specify path of input file for query molecules  
+**OR**
+* -smi , --smiles  
+specify SMILES string on command line in double quotes    
+
+* -d , --database  
+specify path/name of the database file [sdf, sdf.gz or vsdb] or specify the shortcut for an integrated database
+
+**Optional:**
+* -o , --output  
+specify path/name of output file [default: fingerprint.sdf] 
+* -m , --mode  
+choose a mode for similarity search [std, all_tauts, can_taut, no_std]  
+* -np , --nproc  
+specify the number of processors to be used to run the application in multiprocessing mode  
+* -f , --fingerprint  
+specify fingerprint to be used [rdkit, ecfp, fcfp, ap, tt, maccs, from_db], [default: fcfp]  
+* -r , --radius  
+specify radius of circular fingerprints ecfp and fcfp [default: 2]  
+* -nb , --nbits  
+specify bit size of fingerprints [default: 2048]  
+* -s , --similarity  
+specify fingerprint similarity metric to be used [tan, dice, cos, sok, russ, kulc, mcco, tver], [default: tan]  
+* -t , --top_hits  
+specify maximum number of molecules with highest similarity to keep [default: 10]  
+* -c , --cutoff  
+specify cutoff value for similarity coefficient  
+* -nt , --ntauts  
+maximum number of query tautomers to be enumerated when mode (-m/--mode) all_tauts is used [default: 100]
+* -mf, --multfile  
+if specified, a separate output file for every query molecule is generated
+* -p, --properties  
+if specified, calculated molecular properties (e.g. MW, TPSA etc.) are written to the output files
+* --filter  
+specify molecular property to filter screening results, see documentation  
+* --mol_column  
+specify name (or position) of mol column [SMILES/InChI] in csv/xlsx file, if not automatically recognized  
+* --delimiter  
+specify delimiter of csv file if not automatically recognized  
+* --pdf  
+generate a pdf file in addition to the output file(s) with visualization of the 2D structures and annotation of similarity coefficient
+* --simmap   
+if specified, RDKit similarity maps for supported fingerprints are generated in the pdf file  
+* --no_chiral  
+if specified, chirality will not be considered for fingerprint generation  
+* --tver_alpha  
+specify alpha parameter (weighs database molecule) for Tversky similarity [default: 0.5]  
+* --tver_beta  
+specify beta parameter (weighs query molecule) for Tversky similarity [default: 0.5]  
+ 
+
 
 ### Detailed Usage
 
