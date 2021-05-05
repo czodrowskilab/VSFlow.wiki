@@ -24,3 +24,10 @@ The following files are supported using the -d/--database argument:
 * .sdf
 * .sdf.gz
 * .vsdb (see Page "Prepare Databases" how to generate the file)
+
+
+### Output files
+
+* .sdf
+* .csv (not in mode shape)
+* .xlsx (not in mode shape)
