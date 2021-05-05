@@ -182,10 +182,22 @@ Python's built-in multiprocessing module is used for parallelization.
 
 ## Using pre-calculated fingerprints
 
-For large, frequently used compound databases it might be useful to calculate the respective fingerprint for each compound only once and store it along with the molecule in the database. This will speed-up subsequent similarity searches since only the fingerprints for the query molecules have to be generated during the search. You can use the mode preparedb of VSFlow to pre-calculate fingerprints and store them within the virtual screening database (.vsdb) file (see Page "Prepare Databases" for more information). As an example, you can directly download all ligands from the PDB database and calculate the respective fingerprints as follows (see Page "Prepare Databases" for more information):
+For large, frequently used compound databases it might be useful to calculate the respective fingerprint for each compound only once and store it along with the molecule in the database. This will speed-up subsequent similarity searches since only the fingerprints for the query molecules have to be generated during the search. You can use the mode preparedb of VSFlow to pre-calculate fingerprints and store them within the virtual screening database (.vsdb) file (see Page "Prepare Databases" for more information). As an example, you can directly download (you need a working internet connection) all ligands from the PDB database and calculate the respective fingerprints as follows (see Page "Prepare Databases" for more information):
 ```bash
-python vsflow.py preparedb -d pdb 
+python vsflow.py preparedb -d pdb -o examples/pdb_fps -f ecfp -r 3 -nb 4096
 ```
+The above command will download the PDB ligands, generate a 4096 bit ECFP-6-Morgan fingerprint for all ligands and store the fingerprint along with the molecule in a virtual screening database file named pdb_fps.vsdb in the examples folder.  
+
+Of course you can also use a file as input, e.g. the FDA drugs in the examples folder:
+```bash
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_fps -f ecfp -r 3 -nb 4096
+```
+
+Now, you can use the databases with pre-calculated fingerprints for the similarity search by passing "from_db" to the -f/--fingerprint argument, for example as follows:
+```bash
+python vsflow.py fpsim -i examples/sample.sdf -o sample_sim.xlsx -d examples/pdb_fps.vsdb -f from_db
+```
+VSFlow now reads the fingerprint parameters from the database file and calculates the fingerprints for the query molecules accordingly, then performs the similarity calculations.
 
 ## Usage of -m/--mode argument
 
