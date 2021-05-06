@@ -29,6 +29,8 @@ specify shortcut for database; saves database to $HOME/VSFlow_Databases
 specify shortcut for database; stores prepared database within the repository folder
 * -s, --standardize  
 standardizes molecules, removes salts and associated charges  
+* -can, --canonicalize  
+if specified, the canonical tautomer for every molecule is generated and stored in the output database file
 * -c, --conformers  
 generates multiple 3D conformers for database molecules  
 * -np , --nproc  
@@ -79,11 +81,15 @@ By specifying the -s/--standardize flag, all compounds in the database are addit
 ```bash
 python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std -s
 ```
-Standardization includes: standardization according to molvs [1] rules, disconnecting metals and salts, removing charges and generating the canonical tautomer. By default, a maximum of 100 tautomers are enumerated during the standardization process to prevent combinatorial explosion, this may be changed using the --max_tauts argument. Standardization is generally recommended and required to use some screening capabilities of VSFlow properly.  
-
-Since standardization (especially generation of the canonical tautomer) can be time-consuming for larger compound databases, parallelization is possible to speed things up via the -np/--nproc argument, e.g. by running on 6 cores/threads (probably available on most modern machines):
+Standardization includes: standardization according to molvs [1] rules, disconnecting metals and salts and removing charges. Additionally, it is possible to generate the canonical tautomer (-can/--canonicalize argument) and store it in addition to the standardized molecule in the database file:  
 ```bash
-python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std -s -np 6
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std -s -can
+```
+Standardization and canonicalization is generally recommended and required to use some screening capabilities of VSFlow properly. 
+
+Since tautomer generation can be time-consuming for larger compound databases, parallelization is possible to speed things up via the -np/--nproc argument, e.g. by running on 6 cores/threads (probably available on most modern machines):
+```bash
+python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_std -s -can -np 6
 ```
 Parallelization is done via Python's built-in multiprocessing module.  
 
