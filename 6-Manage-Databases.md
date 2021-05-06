@@ -41,7 +41,7 @@ You can show all integrated databases (that means all .vsdb files in either the 
 ```bash
 python vsflow.py managedb -s
 ```
-This will show you a table listing the databases with their name/shortcut, date created, standardized yes or no, number of conformers per molecule, calculated fingerprints, and total number of compounds.  
+This will show you a table listing the databases with their name/shortcut, date created, standardized yes or no, canonical tautomer included yes or no, number of conformers per molecule, calculated fingerprints, and total number of compounds.  
 
 You can also move .vsdb files manually to both folders. They are then also considered as "integrated" and are listed when using the above command.  
 
