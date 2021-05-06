@@ -74,10 +74,10 @@ python vsflow.py substructure -i examples/fragments.sdf -d examples/pdb_ligs.vsd
 ```
 It is also possible to specify the query directly as SMILES (-smi/--smiles) or SMARTS (-sma/--smarts) on the command-line:
 ```bash
-python vsflow.py substructure -smi "FC1=CC=CC=C1" -d examples/pdb_ligs.vsdb -o fragment_subs_pdb.csv
+python vsflow.py substructure -smi "FC1=CC=CC=C1" -d examples/pdb_ligs.vsdb -o smiles_subs_pdb.csv
 ```
 ```bash
-python vsflow.py substructure -sma "[C,N]1CCCCC1" -d examples/pdb_ligs.vsdb -o fragment_subs_pdb.sdf
+python vsflow.py substructure -sma "[C,N]1CCCCC1" -d examples/pdb_ligs.vsdb -o smarts_subs_pdb.sdf
 ```
 **Please make sure to put the SMILES or SMARTS in double quotes!**  
 
@@ -151,7 +151,7 @@ The substructure search can be performed using different modes (std, all_tauts, 
 
 * std: standardizes (molvs standardization, removing of salt and neutralizing charges) the query molecules, uses standardized database molecules for substructure search (if database is standardized) 
 * all_tauts: standardizes the query molecules and generates a maximum of n tautomers (default: n=100, can be changed with -nt/--ntauts argument) for all query molecules, performs substructure search with all query tautomers on standardized database molecules (if database is standardized)
-* can_taut: standardizes the query molecules and generates the canonical tautomer (according to molvs) for each query molecule, performs the substructure search with the canonical query tautomer on the canonical tautomer of the database molecules (if database is standardized)
+* can_taut: standardizes the query molecules and generates the canonical tautomer (according to molvs) for each query molecule, performs the substructure search with the canonical query tautomer on the canonical tautomer of the database molecules (if database is standardized/canonicalized)
 * no_std: no standardization of query molecules
 
 The different modes are useful to overcome issues arising from different molecule representations between query and database molecules. For example, the mode "can_taut" using the canonical tautomer may be useful to properly identify identical compounds despite being represented in different tautomeric states. To do so, run the substructure search in mode "can_taut" and return only full matches (see also above):
