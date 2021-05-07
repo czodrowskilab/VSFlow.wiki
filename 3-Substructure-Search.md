@@ -29,7 +29,7 @@ specify path/name of the database file [sdf, sdf.gz or vsdb] or specify the shor
 
 * -o , --output  
 specify name/path of output file, supported formats are .sdf, .xlsx, .csv [default: substructure.sdf]
-* -m , --mode. 
+* -m , --mode  
 choose a mode for substructure search [std, all_tauts, can_taut, no_std]
 * -np , --nproc  
 specify the number of processors to be used to run the application in multiprocessing mode
