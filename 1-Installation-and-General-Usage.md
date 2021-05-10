@@ -1,4 +1,4 @@
-### Installation instructions
+## Installation instructions
 
 First of all, you need a working installation of Anaconda (https://www.anaconda.com/products/individual) or Miniconda (https://conda.io/en/latest/miniconda.html). Both are available for all major platforms.  
 
@@ -35,7 +35,7 @@ Now, you can install VSFlow as follows:
 pip install . --use-feature=in-tree-build
 ```
 
-### General Usage
+## General Usage
 Always make sure the conda environment is activated.
 Now you can run VSFlow as follows:  
 ```bash
