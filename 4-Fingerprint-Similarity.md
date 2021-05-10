@@ -5,11 +5,11 @@ VSFlow includes a tool to search for similar compounds in large databases via fi
 ## General Usage
 
 ```bash
-python vsflow.py fpsim {arguments}
+vsflow fpsim {arguments}
 ```
 To display the help with all available arguments:
 ```bash
-python vsflow.py fpsim -h
+vsflow fpsim -h
 ```
 ### Arguments
 * -h, --help  
@@ -70,18 +70,18 @@ specify beta parameter (weighs query molecule) for Tversky similarity [default: 
 
 
 ## Detailed Usage
-
+Navigate into the examples folder.  
 To perform a basic similarity search, simply specify an input file containing the query molecules (-i/--input) and a database file (-d/--database):
 ```bash
-python vsflow.py fpsim -i {.sdf, .xlsx, .csv, .smi, .sma, .ich} -d {.sdf, .sdf.gz, .vsdb}
+vsflow fpsim -i {.sdf, .xlsx, .csv, .smi, .sma, .ich} -d {.sdf, .sdf.gz, .vsdb}
 ```
 You can try it with some example files provided in the repository folder (see Pages "Prepare Databases" and "Substructure Search" for more details):
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/pdb_ligs.vsdb 
+vsflow fpsim -i sample.sdf -d pdb_ligs.vsdb 
 ```
 If no output file is specified, the results are written to an SD file named fingerprint.sdf. By default, a 2048 bit feature Morgan Fingerprint with radius 2 (FCFP4-like fingerprint) is used and the similarity is calculated with the Tanimoto metric. The 10 most similar compounds per query molecule are written to the output file by default. All of this may be changed with the appropriate arguments, e.g.:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/pdb_ligs.vsdb -f ecfp -r 3 -nb 4096 -s dice -t 20 -o sample_sim.xlsx
+vsflow fpsim -i sample.sdf -d pdb_ligs.vsdb -f ecfp -r 3 -nb 4096 -s dice -t 20 -o sample_sim.xlsx
 ```
 With the above statement, a non-feature Morgan Fingerprint (-f/--fingerprint) with 4096 bits (-nb/--nbits) and radius 3 (-r/--radius), a so called ECFP6-like fingerprint, is used. Similarities are calculated with the Dice metric (-s/--similarity) and the 20 most similar compounds (-t/--top_hits) are written to the output excel file named sample_sim.xlsx (-o/--output). In the following, the implemented fingerprints and similarity metrics and their shortcuts are listed:
 
@@ -107,33 +107,33 @@ With the above statement, a non-feature Morgan Fingerprint (-f/--fingerprint) wi
 
 It is also possible to provide a cutoff value (-c/--cutoff) for the respective similarity metric. The cutoff value must be between 0 and 1. Only compounds with a similarity higher than the cutoff value are now returned and written to the output file, e.g.:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/fda_std.vsdb -o sample_fda_sim.sdf -s dice -c 0.6
+vsflow fpsim -i sample.sdf -d fda_std.vsdb -o sample_fda_sim.sdf -s dice -c 0.6
 ```
 In the above case, only database molecules with a Dice similarity greater than 0.6 are written to the output file, if any (there should be no, set cutoff to 0.5 to get some results).  
 
 When using the non-symmetrical Tversky similarity, the Tversky alpha parameter (--tver_alpha, weighs the query molecule, default is 0.5) and the Tversky beta parameter (--tver_beta, weighs the database molecule, default is 0.5) can additionally be adjusted:
 
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/fda_std.vsdb -o sample_fda_tver.sdf -s tver --tver_alpha 0.7 --tver_beta 0.3
+vsflow fpsim -i sample.sdf -d fda_std.vsdb -o sample_fda_tver.sdf -s tver --tver_alpha 0.7 --tver_beta 0.3
 ```
 
 When providing numerous queries at the same time, it might be useful to generate separate output files for each query molecule with the -mf/--multfile flag:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/pdb_ligs.vsdb -o sample_sim_pdb.xlsx -mf
+vsflow fpsim -i sample.sdf -d pdb_ligs.vsdb -o sample_sim_pdb.xlsx -mf
 ```
 Instead of SD files, the query molecules may be also read from csv or excel files (containing the molecule as SMILES or InChI representations). VSFlow will try to recognize the separator (for csv files) as well as the column containing the SMILES/InChI automatically. However, if things go wrong, it is possible to specify all necessary parameters separately:
 ```bash
-python vsflow.py fpsim -i examples/sample.csv -d examples/pdb_ligs.vsdb --delimiter ";" --mol_column smiles
+vsflow fpsim -i sample.csv -d pdb_ligs.vsdb --delimiter ";" --mol_column smiles
 ```
 SMILES (-smi/--smiles) can also be specified directly on the command-line, e.g.:
 ```bash
-python vsflow.py fpsim -smi "NCCC1=C(CCC2CCCC2)C=CN=C1" -d examples/pdb_ligs.vsdb -o smiles_sim_pdb.xlsx
+vsflow fpsim -smi "NCCC1=C(CCC2CCCC2)C=CN=C1" -d pdb_ligs.vsdb -o smiles_sim_pdb.xlsx
 ```
 **Please make sure to put the SMILES in double quotes!**  
 
 It is also possible to specify multiple SMILES at the same time, e.g:
 ```bash
-python vsflow.py fpsim -smi "NCCC1=C(CCC2CCCC2)C=CN=C1" -smi "OC1=C(CC2CCCCC2)C=NC=C1" -d examples/fda.sdf -o fda_sim.sdf
+vsflow fpsim -smi "NCCC1=C(CCC2CCCC2)C=CN=C1" -smi "OC1=C(CC2CCCCC2)C=NC=C1" -d fda.sdf -o fda_sim.sdf
 ```
 VSFlow also offers the possibility to directly filter the screening results by some common physicochemical properties using the --filter argument. The following table summarizes the supported properties and their shortcuts together with some examples:
 ##### Property table
@@ -150,37 +150,37 @@ VSFlow also offers the possibility to directly filter the screening results by s
 
 Please make sure to always separate the shortcut and the value with an underscore, as shown in the examples in the table. Please note that the specified values are always considered as upper limit, e.g. nhac_5 means that only compounds with a maximum of 5 hydrogen acceptors are considered. In the following example, only those molecules with a Dice similarity higher than 0.5 and with a maximum cLogP of 2 are written to the output file, if any:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/pdb_ligs.vsdb -s dice -c 0.5 --filter logp_2
+vsflow.py fpsim -i sample.sdf -d pdb_ligs.vsdb -s dice -c 0.5 --filter logp_2
 ```
 You can quickly check if the filter worked by writing all calculated properties from the table to the output files (-p/--properties flag, see table above), in this case an excel file for convenience:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/pdb_ligs.vsdb -o sample_subs_filt.xlsx -s dice -c 0.5 -p --filter logp_2
+vsflow fpsim -i sample.sdf -d pdb_ligs.vsdb -o sample_sim_filt.xlsx -s dice -c 0.5 -p --filter logp_2
 ```
 It is also possible to specify multiple properties at the same time, e.g.:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/fda.sdf -o sample_subs_filt.xlsx --filter logp_2 --filter mw_400
+vsflow fpsim -i sample.sdf -d fda.sdf -o sample_sim_filt.xlsx --filter logp_2 --filter mw_400
 ```
 By default, the chirality of molecules is considered when generating fcfp, ecfp, atom pairs and topological fingerprints, e.g. two enantiomers  will have different fingerprints. This can be changed with the --no_chiral flag:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/fda.sdf --no_chiral
+vsflow fpsim -i sample.sdf -d fda.sdf -o --no_chiral
 ```
 VSFlow offers the possibility to visualize the screening results as PDF file (--pdf flag) with 2D depictions of the molecules. In the following example, a PDF file containing the screening results along with some annotations, including the similarity value, the used fingerprint and the used similarity metric is generated in addition to the SD file:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/fda.sdf -o sample_sim.sdf --pdf
+vsflow fpsim -i sample.sdf -d fda.sdf -o sample_sim.sdf --pdf
 ```
 If the --simmap flag is additionally specified, RDKit similarity maps are generated along with the 2D depiction of the molecule in the PDF file:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/fda.sdf -o sample_sim_maps.sdf --pdf --simmap
+vsflow fpsim -i sample.sdf -d fda.sdf -o sample_sim_maps.sdf --pdf --simmap
 ```
 Note: similarity maps can not be generated for MACCS keys and when using the Tversky similarity metric. Instead, only a 2D depiction of the molecule is written to the PDF file.  
 
 With the -p/--properties flag, all properties listed in the above table are additionally annotated for every results molecule in all output files:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/pdb_ligs.vsdb -o sample_sim_maps.sdf -p --pdf --simmap 
+vsflow fpsim -i sample.sdf -d pdb_ligs.vsdb -o sample_sim_maps.sdf -p --pdf --simmap 
 ```
 When screening numerous query molecules in large compound databases, it might be useful to parallelize the similarity search on multiple cores/threads with the -np/--nproc argument, e.g.:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -d examples/pdb_ligs.vsdb -np 12
+vsflow fpsim -i sample.sdf -d pdb_ligs.vsdb -np 12
 ```
 Python's built-in multiprocessing module is used for parallelization.  
 
@@ -188,18 +188,18 @@ Python's built-in multiprocessing module is used for parallelization.
 
 For large, frequently used compound databases it might be useful to calculate the respective fingerprint for each compound only once and store it along with the molecule in the database. This will speed-up subsequent similarity searches since only the fingerprints for the query molecules have to be generated during the search. You can use the mode preparedb of VSFlow to pre-calculate fingerprints and store them within the virtual screening database (.vsdb) file (see Page "Prepare Databases" for more information). As an example, you can directly download (you need a working internet connection) all ligands from the PDB database and calculate the respective fingerprints as follows (see Page "Prepare Databases" for more information):
 ```bash
-python vsflow.py preparedb -d pdb -o examples/pdb_fps -f ecfp -r 3 -nb 4096
+vsflow.py preparedb -d pdb -o pdb_fps -f ecfp -r 3 -nb 4096
 ```
 The above command will download the PDB ligands, generate a 4096 bit ECFP-6-Morgan fingerprint for all ligands and store the fingerprint along with the molecule in a virtual screening database file named pdb_fps.vsdb in the examples folder.  
 
 Of course you can also use a file as input, e.g. the FDA drugs in the examples folder:
 ```bash
-python vsflow.py preparedb -i examples/fda.sdf -o examples/fda_fps -f ecfp -r 3 -nb 4096
+vsflow preparedb -i fda.sdf -o fda_fps -f ecfp -r 3 -nb 4096
 ```
 
 Now, you can use the databases with pre-calculated fingerprints for the similarity search by passing "from_db" to the -f/--fingerprint argument, for example as follows:
 ```bash
-python vsflow.py fpsim -i examples/sample.sdf -o sample_sim.xlsx -d examples/pdb_fps.vsdb -f from_db
+vsflow fpsim -i sample.sdf -o sample_sim.xlsx -d pdb_fps.vsdb -f from_db
 ```
 VSFlow now reads the fingerprint parameters from the database file and calculates the fingerprints for the query molecules accordingly, then performs the similarity calculations.
 
@@ -215,6 +215,6 @@ The similarity search can be performed using different modes (std, all_tauts, ca
 The different modes are useful to overcome issues arising from different molecule representations between query and database molecules. For example, the mode "can_taut" using the canonical tautomer may be useful to properly identify identical compounds despite being represented in different tautomeric states:
 
 ```bash
-python vsflow.py fpsim -i sample.sdf -d examples/pdb_ligs.vsdb -o sample_canon.sdf -m can_taut
+vsflow fpsim -i sample.sdf -d pdb_ligs.vsdb -o sample_canon.sdf -m can_taut
 ```
 When using the mode "all_tauts", all possible tautomers (up to 100 by default, may be changed with -nt/--ntauts argument) of the query molecules are used for the similarity search. This may help to identify similar compounds particularly if the database is not standardized.
