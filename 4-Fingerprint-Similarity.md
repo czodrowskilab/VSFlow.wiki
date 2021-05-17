@@ -150,7 +150,7 @@ VSFlow also offers the possibility to directly filter the screening results by s
 
 Please make sure to always separate the shortcut and the value with an underscore, as shown in the examples in the table. Please note that the specified values are always considered as upper limit, e.g. nhac_5 means that only compounds with a maximum of 5 hydrogen acceptors are considered. In the following example, only those molecules with a Dice similarity higher than 0.5 and with a maximum cLogP of 2 are written to the output file, if any:
 ```bash
-vsflow.py fpsim -i sample.sdf -d pdb_ligs.vsdb -s dice -c 0.5 --filter logp_2
+vsflow fpsim -i sample.sdf -d pdb_ligs.vsdb -s dice -c 0.5 --filter logp_2
 ```
 You can quickly check if the filter worked by writing all calculated properties from the table to the output files (-p/--properties flag, see table above), in this case an excel file for convenience:
 ```bash
