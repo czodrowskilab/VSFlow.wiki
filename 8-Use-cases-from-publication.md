@@ -26,6 +26,6 @@ Multiple conformers needed for shape screening. Chapter 2 provides more informat
 
 ### Run shape screen
 
-`vsflow shape -i 2gqg_C_1N1.sdf -np 8 -d database_zinc_fda_multiple_confs.vsdb -o shape.sdf --pymol`
+`vsflow shape -i 2gqg_C_1N1.sdf -np 8 -d fda_multiple_confs.vsdb -o shape.sdf --pymol`
 
 Default parameters (see Chapter 5 for more details); creates two sd files and a pymol session file: query molecule (shape\_1\_query.sdf), found hits (shape\_1.sdf), hits and query molecule (shape\_1.pse).
